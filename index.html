@@ -966,7 +966,7 @@ footer.site small{display:block;margin-top:6px}
 <div class="view" data-view="livraison" hidden>
   <section class="deliv">
     <div class="wrap">
-      <div class="page-head"><span class="eyebrow">Livraison</span><h2>Retrait ou <em>livraison</em></h2><p>Les commandes se récupèrent à domicile, à Chanteloup-les-Vignes (78570). Je peux aussi vous livrer, sur devis.</p></div>
+      <div class="page-head"><span class="eyebrow">Livraison</span><h2>Retrait ou <em>livraison</em></h2><p>Les commandes se récupèrent à domicile, à Chanteloup-les-Vignes (78570). Je peux aussi vous livrer en Île-de-France, sur devis.</p></div>
       <div class="deliv-grid">
         <div class="dcard">
           <span class="eyebrow">Par défaut</span>
@@ -979,7 +979,7 @@ footer.site small{display:block;margin-top:6px}
           <span class="eyebrow">Sur demande</span>
           <h3>Livraison</h3>
           <span class="big">Sur devis</span>
-          <p>Indiquez votre adresse dans le formulaire de commande : le tarif de la livraison vous est communiqué avec la confirmation, selon la distance et la date.</p>
+          <p class="place"><b>En Île-de-France uniquement</b></p><p>Indiquez votre adresse dans le formulaire de commande : le tarif de la livraison vous est communiqué avec la confirmation, selon la distance et la date.</p>
           <p class="fine">Les frais de livraison s'ajoutent au prix de la commande.</p>
           <a class="btn btn-line" href="#commander" style="width:fit-content">Demander un devis</a>
         </div>
@@ -1140,7 +1140,7 @@ footer.site small{display:block;margin-top:6px}
         <details><summary>Faut-il verser un acompte&nbsp;? Comment payer&nbsp;?</summary><div><p>Oui, un acompte de 40 % est demandé pour valider la commande. Le paiement se fait par PayPal ou par virement bancaire : les coordonnées vous sont envoyées avec la confirmation. Les espèces peuvent être acceptées, à condition de le signaler en amont.</p></div></details>
         <details><summary>Comment conserver mon gâteau, et combien de temps&nbsp;?</summary><div><p>Pour une fraîcheur maximale, dégustez les gâteaux fruités dans les 24 à 48 heures. Les autres se conservent jusqu'à 72 heures.</p></div></details>
         <details><summary>Où récupérer ma commande&nbsp;?</summary><div><p>Le retrait se fait à domicile, à Chanteloup-les-Vignes (78570). L'adresse exacte vous est communiquée une fois la commande validée.</p></div></details>
-        <details><summary>Livrez-vous&nbsp;? Combien ça coûte&nbsp;?</summary><div><p>Oui, la livraison est possible, uniquement sur devis. Indiquez votre adresse dans le formulaire de commande : le tarif vous est communiqué avec la confirmation. Le retrait à Chanteloup-les-Vignes reste gratuit. <a href="#livraison">En savoir plus</a>.</p></div></details>
+        <details><summary>Livrez-vous&nbsp;? Combien ça coûte&nbsp;?</summary><div><p>Oui, la livraison est possible en Île-de-France uniquement, sur devis. Indiquez votre adresse dans le formulaire de commande : le tarif vous est communiqué avec la confirmation. Le retrait à Chanteloup-les-Vignes reste gratuit. <a href="#livraison">En savoir plus</a>.</p></div></details>
         <details><summary>Quels sont les tarifs&nbsp;?</summary><div><p>Layer cake à partir de 50 € (10 parts), cupcakes à partir de 2,50 € la pièce, Boîte découverte à 18 € (3 parfums). Le tarif peut évoluer selon la décoration choisie. <a href="#carte">Voir la carte complète</a>.</p></div></details>
         <details><summary>Quelles saveurs proposez-vous&nbsp;?</summary><div><p>Pour les layer cakes : mangue – passion, fraise / fruits rouges, citron, Kinder, Oréo, spéculoos, chocolat, praliné, caramel, Nutella, caramel beurre salé… Pistache – framboise et red velvet sont à +5 €. Vous avez une autre idée&nbsp;? Choisissez « Autre » dans le formulaire et décrivez-la.</p></div></details>
         <details><summary>Puis-je personnaliser mon gâteau&nbsp;?</summary><div><p>Oui. Indiquez le texte à écrire, les couleurs ou le thème dans « Vos envies ». Pour un layer cake, vous pouvez aussi choisir un modèle de la galerie ou ajouter une photo d'inspiration. Pour une pièce entièrement sur mesure, choisissez « Inspired ».</p></div></details>
@@ -1659,7 +1659,7 @@ function Delivery(host,onChange){
   const q=x=>host.querySelector(x),inp=q('[data-addr]'),list=q('.ac-list'),res=q('[data-res]'),zsel=q('[data-zone]');
   zsel.innerHTML=ZONES.map((z,i)=>`<option value="${i}">${z[0]}${z[1]!=null?` · ${z[1]} €`:' · sur devis'}</option>`).join('');
   const st={mode:"retrait",zone:0,km:null,picked:null,items:[],active:-1};
-  if(!DELIVERY_AUTO){zsel.closest('label').hidden=true;q('[data-liv] .hint').hidden=true;inp.placeholder="Votre adresse complète";inp.removeAttribute('role');inp.setAttribute('autocomplete','street-address');res.innerHTML="<b>Livraison sur devis</b> : le tarif vous est communiqué avec la confirmation."}
+  if(!DELIVERY_AUTO){zsel.closest('label').hidden=true;q('[data-liv] .hint').hidden=true;inp.placeholder="Votre adresse complète";inp.removeAttribute('role');inp.setAttribute('autocomplete','street-address');res.innerHTML="<b>Livraison sur devis</b>, en Île-de-France uniquement : le tarif vous est communiqué avec la confirmation."}
   host.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.mode=b.dataset.m;host.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));q('[data-liv]').hidden=st.mode!=="livraison";q('[data-ret]').hidden=st.mode!=="retrait";onChange()}));
   const closeList=()=>{list.hidden=true;inp.setAttribute('aria-expanded','false');st.active=-1};
   function showList(items){st.items=items;st.active=-1;if(!items.length){closeList();return}
