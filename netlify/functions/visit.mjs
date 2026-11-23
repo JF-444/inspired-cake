@@ -33,7 +33,7 @@ export default async (req) => {
 
   if (req.method === "GET") {
     const now = Date.now();
-    const keys = Array.from({ length: 90 }, (_, i) => parisDay(new Date(now - i * 86400000)));
+    const keys = Array.from({ length: 366 }, (_, i) => parisDay(new Date(now - i * 86400000)));
     const vals = await Promise.all(keys.map((k) => store.get("d/" + k, { type: "json" })));
     const days = keys.map((k, i) => vals[i] && { date: k, n: vals[i].n || 0, pages: vals[i].pages || {} }).filter(Boolean);
     return json({ days });

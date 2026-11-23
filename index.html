@@ -572,8 +572,8 @@ footer.site{background:var(--choco);color:rgba(251,241,240,.8)}
 .vchart i.today{background:var(--gold)}
 .vaxis{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;font-size:.68rem;color:var(--cocoa);margin-top:4px;font-variant-numeric:tabular-nums}
 .vaxis span{text-align:center;white-space:nowrap}
-.vseg{width:auto;min-width:220px}
-.vseg button{padding:8px 14px;font-size:.88rem}
+.vseg{width:100%;max-width:400px}
+.vseg button{padding:8px 6px;font-size:.86rem;white-space:nowrap}
 .vrows{display:grid;gap:2px;max-height:520px;overflow-y:auto;margin:0 -6px;padding:0 6px}
 .vrow{display:grid;grid-template-columns:118px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 8px;border-radius:12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
 .vrow:hover{background:var(--blush)}
@@ -1341,7 +1341,7 @@ footer.site small{display:block;margin-top:6px}
           <div class="stats" id="v-stats"></div>
           <div class="box">
             <div class="box-h"><h3 id="v-title">Visites par jour</h3>
-              <div class="seg seg-2 vseg" role="group" aria-label="Afficher les visites" id="v-seg"><button type="button" data-p="jour" aria-pressed="true">Par jour</button><button type="button" data-p="semaine" aria-pressed="false">Par semaine</button></div>
+              <div class="seg vseg" role="group" aria-label="Afficher les visites" id="v-seg"><button type="button" data-p="jour" aria-pressed="true">Par jour</button><button type="button" data-p="semaine" aria-pressed="false">Par semaine</button><button type="button" data-p="mois" aria-pressed="false">Par mois</button></div>
             </div>
             <p class="hint" style="margin:6px 0 10px" id="v-hint">Touchez une ligne pour voir les pages consultées ce jour-là.</p>
             <div class="vrows" id="v-rows" role="list"></div>
@@ -2027,6 +2027,11 @@ function vBuckets(){const map=Object.fromEntries(VS.days.map(d=>[d.date,d]));
   const day=i=>{const d=new Date(today);d.setDate(d.getDate()-i);const k=ymd(d),v=map[k]||{};return{d,k,n:v.n||0,pages:v.pages||{}}};
   if(VS.period==="jour")return Array.from({length:30},(_,i)=>{const x=day(i);return{key:x.k,n:x.n,pages:x.pages,now:i===0,
     label:i===0?"<b>Aujourd'hui</b>":i===1?"<b>Hier</b>":dshort(x.d),long:i===0?"aujourd'hui":i===1?"hier":"le "+dlong(x.d)}});
+  if(VS.period==="mois"){const out=[];for(let m=0;m<12;m++){const first=new Date(today.getFullYear(),today.getMonth()-m,1);let n=0;const pages={};
+      for(let d=new Date(first);d.getMonth()===first.getMonth()&&d<=today;d.setDate(d.getDate()+1)){const v=map[ymd(d)];if(v){n+=v.n||0;Object.entries(v.pages||{}).forEach(([a,b])=>pages[a]=(pages[a]||0)+b)}}
+      const nm=first.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});const cap=nm.charAt(0).toUpperCase()+nm.slice(1);
+      out.push({key:"m"+ymd(first),n,pages,now:m===0,label:m===0?"<b>Ce mois-ci</b>":m===1?`<b>${cap}</b>`:cap,long:m===0?"ce mois-ci":"en "+nm})}
+    return out}
   const mon=new Date(today);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const out=[];
   for(let w=0;w<12;w++){const start=new Date(mon);start.setDate(start.getDate()-7*w);let n=0;const pages={};
     for(let k=0;k<7;k++){const d=new Date(start);d.setDate(d.getDate()+k);if(d>today)break;const v=map[ymd(d)];if(v){n+=v.n||0;Object.entries(v.pages||{}).forEach(([a,b])=>pages[a]=(pages[a]||0)+b)}}
@@ -2034,12 +2039,12 @@ function vBuckets(){const map=Object.fromEntries(VS.days.map(d=>[d.date,d]));
     out.push({key:"w"+ymd(start),n,pages,now:w===0,label:w===0?"<b>Cette semaine</b>":w===1?"<b>Semaine dernière</b>":`${f(start)} – ${f(end)}`,long:w===0?"cette semaine":w===1?"la semaine dernière":`la semaine du ${f(start)} au ${f(end)}`})}
   return out}
 function vRender(){const B=vBuckets(),max=Math.max(1,...B.map(b=>b.n));
-  $('v-title').textContent=VS.period==="jour"?"Visites par jour":"Visites par semaine";$('v-hint').textContent=`Touchez une ligne pour voir les pages consultées ${VS.period==="jour"?"ce jour-là":"cette semaine-là"}.`;
+  $('v-title').textContent={jour:"Visites par jour",semaine:"Visites par semaine",mois:"Visites par mois"}[VS.period];$('v-hint').textContent=`Touchez une ligne pour voir les pages consultées ${{jour:"ce jour-là",semaine:"cette semaine-là",mois:"ce mois-là"}[VS.period]}.`;
   $('v-seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===VS.period));
   $('v-rows').innerHTML=B.map(b=>`<button type="button" role="listitem" class="vrow${b.now?' now':''}${b.n?'':' zero'}" data-k="${b.key}" aria-pressed="${VS.sel===b.key}" aria-label="${b.long.replace(/<[^>]+>/g,'')} : ${b.n} visite${b.n>1?'s':''}"><span class="d">${b.label}</span><span class="bar"><i style="--w:${b.n/max*100}%;--min:${b.n?'8px':'0'}"></i></span><span class="n">${b.n}</span></button>`).join('');
   const sel=B.find(b=>b.key===VS.sel);let pages={},txt;
   if(sel){pages=sel.pages;txt=`<b>${sel.n} visite${sel.n>1?'s':''}</b> ${sel.long}`}
-  else{B.forEach(b=>Object.entries(b.pages).forEach(([k,v])=>pages[k]=(pages[k]||0)+v));const tot=B.reduce((a,b)=>a+b.n,0);txt=`Toute la période : <b>${tot} visite${tot>1?'s':''}</b> ${VS.period==="jour"?"sur les 30 derniers jours":"sur les 12 dernières semaines"}`}
+  else{B.forEach(b=>Object.entries(b.pages).forEach(([k,v])=>pages[k]=(pages[k]||0)+v));const tot=B.reduce((a,b)=>a+b.n,0);txt=`Toute la période : <b>${tot} visite${tot>1?'s':''}</b> ${{jour:"sur les 30 derniers jours",semaine:"sur les 12 dernières semaines",mois:"sur les 12 derniers mois"}[VS.period]}`}
   $('v-reset').hidden=!sel;$('v-sel').innerHTML=txt;
   const ent=Object.entries(pages).sort((a,b)=>b[1]-a[1]);const pm=Math.max(1,...ent.map(e=>e[1]));
   $('v-pages').innerHTML=ent.length?ent.map(([k,v])=>`<div><span style="--w:${v/pm*100}%">${esc(VNAMES[k]||k)}</span><b>${v} vue${v>1?'s':''}</b></div>`).join(''):'<p class="empty">Aucune page consultée sur cette période.</p>'}
