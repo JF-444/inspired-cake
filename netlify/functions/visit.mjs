@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|headless|lighthouse|pingdom|curl|wget/i;
-const VIEWS = ["accueil", "noel", "realisations", "carte", "livraison", "histoire", "faq", "commander"];
+const VIEWS = ["accueil", "noel", "realisations", "carte", "livraison", "histoire", "fidelite", "faq", "commander"];
 const parisDay = (d = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
 const isAdmin = (req) => { const k = Netlify.env.get("ADMIN_KEY"); return !!k && req.headers.get("x-admin-key") === k; };
 
@@ -33,7 +33,7 @@ export default async (req) => {
 
   if (req.method === "GET") {
     const now = Date.now();
-    const keys = Array.from({ length: 60 }, (_, i) => parisDay(new Date(now - i * 86400000)));
+    const keys = Array.from({ length: 90 }, (_, i) => parisDay(new Date(now - i * 86400000)));
     const vals = await Promise.all(keys.map((k) => store.get("d/" + k, { type: "json" })));
     const days = keys.map((k, i) => vals[i] && { date: k, n: vals[i].n || 0, pages: vals[i].pages || {} }).filter(Boolean);
     return json({ days });

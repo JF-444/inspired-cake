@@ -6,18 +6,18 @@
 <meta name="description" content="Inspired Cake, pâtisserie artisanale sur commande : layer cakes, cupcakes et gâteaux d'anniversaire faits maison. Laissez-vous inspirer.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inspired Cake">
-<meta property="og:url" content="https://inspired-cake.netlify.app/">
+<meta property="og:url" content="https://www.inspiredcake.com/">
 <meta property="og:title" content="Inspired Cake · Pâtisserie artisanale">
 <meta property="og:description" content="Des créations pâtissières faites maison, imaginées avec passion. Plus qu'une pâtisserie, un message qui prend vie.">
-<meta property="og:image" content="https://inspired-cake.netlify.app/og-image.jpg">
-<meta property="og:image:secure_url" content="https://inspired-cake.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://www.inspiredcake.com/og-image.jpg">
+<meta property="og:image:secure_url" content="https://www.inspiredcake.com/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Inspired Cake, pâtisserie artisanale">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://inspired-cake.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://www.inspiredcake.com/og-image.jpg">
 <meta name="theme-color" content="#fbf1f0">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -572,6 +572,22 @@ footer.site{background:var(--choco);color:rgba(251,241,240,.8)}
 .vchart i.today{background:var(--gold)}
 .vaxis{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;font-size:.68rem;color:var(--cocoa);margin-top:4px;font-variant-numeric:tabular-nums}
 .vaxis span{text-align:center;white-space:nowrap}
+.vseg{width:auto;min-width:220px}
+.vseg button{padding:8px 14px;font-size:.88rem}
+.vrows{display:grid;gap:2px;max-height:520px;overflow-y:auto;margin:0 -6px;padding:0 6px}
+.vrow{display:grid;grid-template-columns:118px minmax(0,1fr) 40px;gap:10px;align-items:center;padding:7px 8px;border-radius:12px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;width:100%}
+.vrow:hover{background:var(--blush)}
+.vrow[aria-pressed="true"]{background:var(--petal)}
+.vrow .d{font-size:.88rem;color:var(--cocoa);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vrow .d b{color:var(--choco);font-weight:600}
+.vrow .bar{height:16px;border-radius:999px;background:var(--blush);overflow:hidden}
+.vrow .bar i{display:block;height:100%;width:var(--w);background:var(--rasp);border-radius:999px;min-width:var(--min,0)}
+.vrow.now .bar i{background:var(--gold)}
+.vrow .n{font:500 1.05rem var(--display);text-align:right;font-variant-numeric:tabular-nums}
+.vrow.zero .n{color:#c9b3ad}
+.vsel{margin:4px 0 12px;color:var(--cocoa);font-size:.92rem}
+.vsel b{color:var(--choco)}
+.vreset{border:0;background:none;color:var(--rasp);font:600 .88rem var(--body);cursor:pointer;padding:4px 0}
 .vpages{display:grid;gap:6px}
 .vpages div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:.92rem}
 .vpages div span{position:relative;z-index:0}
@@ -1323,8 +1339,14 @@ footer.site small{display:block;margin-top:6px}
         </div>
         <div id="tab-visites" hidden>
           <div class="stats" id="v-stats"></div>
-          <div class="box"><div class="box-h"><h3>Visites par jour</h3><span class="hint">30 derniers jours</span></div><div class="vchart" id="v-chart" role="img"></div><div class="vaxis" id="v-axis"></div></div>
-          <div class="box" style="margin-top:18px"><div class="box-h"><h3>Pages les plus vues</h3><span class="hint">30 derniers jours</span></div><div class="vpages" id="v-pages"></div></div>
+          <div class="box">
+            <div class="box-h"><h3 id="v-title">Visites par jour</h3>
+              <div class="seg seg-2 vseg" role="group" aria-label="Afficher les visites" id="v-seg"><button type="button" data-p="jour" aria-pressed="true">Par jour</button><button type="button" data-p="semaine" aria-pressed="false">Par semaine</button></div>
+            </div>
+            <p class="hint" style="margin:6px 0 10px" id="v-hint">Touchez une ligne pour voir les pages consultées ce jour-là.</p>
+            <div class="vrows" id="v-rows" role="list"></div>
+          </div>
+          <div class="box" style="margin-top:18px" id="v-pages-box"><div class="box-h"><h3>Pages consultées</h3><button type="button" class="vreset" id="v-reset" hidden>Voir toute la période</button></div><p class="vsel" id="v-sel"></p><div class="vpages" id="v-pages"></div></div>
           <p class="hint" style="margin-top:12px">Une visite = une personne qui ouvre le site (ses propres visites ne sont pas comptées une fois connectée ici). Aucun cookie, aucune donnée personnelle.</p>
         </div>
         <p class="err" id="adm-msg" role="status" hidden></p>
@@ -1998,16 +2020,37 @@ $('sub-list').addEventListener('click',async e=>{const b=e.target.closest('butto
 
 /* Visites (gestion) */
 const VNAMES={accueil:"Accueil",noel:"Douceurs de Noël",realisations:"Réalisations",carte:"La carte",livraison:"Livraison",histoire:"Mon histoire",fidelite:"Carte de fidélité",faq:"Questions fréquentes",commander:"Commander"};
-async function loadVisits(){let days=[];try{const d=await adm('GET','/api/visit');days=d.days||[]}catch(e){admMsg(e.message)}
-  const map=Object.fromEntries(days.map(d=>[d.date,d]));const list=[];for(let i=29;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const k=ymd(d);list.push({k,d,n:(map[k]&&map[k].n)||0,pages:(map[k]&&map[k].pages)||{}})}
-  const sum=a=>a.reduce((x,y)=>x+y.n,0);const t=list[29].n,w=sum(list.slice(-7)),m=sum(list);
-  $('v-stats').innerHTML=`<div class="stat"><b>${t}</b><small>visite${t>1?'s':''} aujourd'hui</small></div><div class="stat"><b>${w}</b><small>sur 7 jours</small></div><div class="stat"><b>${m}</b><small>sur 30 jours</small></div><div class="stat"><b>${(m/30).toFixed(1).replace('.',',')}</b><small>par jour en moyenne</small></div>`;
-  const max=Math.max(1,...list.map(x=>x.n));
-  $('v-chart').innerHTML=list.map((x,i)=>`<i class="${i===29?'today':''}" style="height:${x.n?Math.max(2,x.n/max*100):0}%" title="${x.d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} : ${x.n} visite${x.n>1?'s':''}"></i>`).join('');
-  $('v-chart').setAttribute('aria-label',`Visites par jour sur 30 jours, maximum ${max}`);
-  $('v-axis').innerHTML=list.map((x,i)=>`<span>${i%5===4||i===29?x.d.getDate():''}</span>`).join('');
-  const pg={};list.forEach(x=>Object.entries(x.pages).forEach(([k,v])=>{pg[k]=(pg[k]||0)+v}));const ent=Object.entries(pg).sort((a,b)=>b[1]-a[1]);const pm=Math.max(1,...ent.map(e=>e[1]));
-  $('v-pages').innerHTML=ent.length?ent.map(([k,v])=>`<div><span style="--w:${v/pm*100}%">${esc(VNAMES[k]||k)}</span><b>${v}</b></div>`).join(''):'<p class="empty">Pas encore de visites enregistrées.</p>'}
+const VS={days:[],period:"jour",sel:null};
+const dlong=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const dshort=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
+function vBuckets(){const map=Object.fromEntries(VS.days.map(d=>[d.date,d]));
+  const day=i=>{const d=new Date(today);d.setDate(d.getDate()-i);const k=ymd(d),v=map[k]||{};return{d,k,n:v.n||0,pages:v.pages||{}}};
+  if(VS.period==="jour")return Array.from({length:30},(_,i)=>{const x=day(i);return{key:x.k,n:x.n,pages:x.pages,now:i===0,
+    label:i===0?"<b>Aujourd'hui</b>":i===1?"<b>Hier</b>":dshort(x.d),long:i===0?"aujourd'hui":i===1?"hier":"le "+dlong(x.d)}});
+  const mon=new Date(today);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));const out=[];
+  for(let w=0;w<12;w++){const start=new Date(mon);start.setDate(start.getDate()-7*w);let n=0;const pages={};
+    for(let k=0;k<7;k++){const d=new Date(start);d.setDate(d.getDate()+k);if(d>today)break;const v=map[ymd(d)];if(v){n+=v.n||0;Object.entries(v.pages||{}).forEach(([a,b])=>pages[a]=(pages[a]||0)+b)}}
+    const end=new Date(start);end.setDate(end.getDate()+6);const f=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'}).replace(/\./g,'');
+    out.push({key:"w"+ymd(start),n,pages,now:w===0,label:w===0?"<b>Cette semaine</b>":w===1?"<b>Semaine dernière</b>":`${f(start)} – ${f(end)}`,long:w===0?"cette semaine":w===1?"la semaine dernière":`la semaine du ${f(start)} au ${f(end)}`})}
+  return out}
+function vRender(){const B=vBuckets(),max=Math.max(1,...B.map(b=>b.n));
+  $('v-title').textContent=VS.period==="jour"?"Visites par jour":"Visites par semaine";$('v-hint').textContent=`Touchez une ligne pour voir les pages consultées ${VS.period==="jour"?"ce jour-là":"cette semaine-là"}.`;
+  $('v-seg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===VS.period));
+  $('v-rows').innerHTML=B.map(b=>`<button type="button" role="listitem" class="vrow${b.now?' now':''}${b.n?'':' zero'}" data-k="${b.key}" aria-pressed="${VS.sel===b.key}" aria-label="${b.long.replace(/<[^>]+>/g,'')} : ${b.n} visite${b.n>1?'s':''}"><span class="d">${b.label}</span><span class="bar"><i style="--w:${b.n/max*100}%;--min:${b.n?'8px':'0'}"></i></span><span class="n">${b.n}</span></button>`).join('');
+  const sel=B.find(b=>b.key===VS.sel);let pages={},txt;
+  if(sel){pages=sel.pages;txt=`<b>${sel.n} visite${sel.n>1?'s':''}</b> ${sel.long}`}
+  else{B.forEach(b=>Object.entries(b.pages).forEach(([k,v])=>pages[k]=(pages[k]||0)+v));const tot=B.reduce((a,b)=>a+b.n,0);txt=`Toute la période : <b>${tot} visite${tot>1?'s':''}</b> ${VS.period==="jour"?"sur les 30 derniers jours":"sur les 12 dernières semaines"}`}
+  $('v-reset').hidden=!sel;$('v-sel').innerHTML=txt;
+  const ent=Object.entries(pages).sort((a,b)=>b[1]-a[1]);const pm=Math.max(1,...ent.map(e=>e[1]));
+  $('v-pages').innerHTML=ent.length?ent.map(([k,v])=>`<div><span style="--w:${v/pm*100}%">${esc(VNAMES[k]||k)}</span><b>${v} vue${v>1?'s':''}</b></div>`).join(''):'<p class="empty">Aucune page consultée sur cette période.</p>'}
+async function loadVisits(){try{const d=await adm('GET','/api/visit');VS.days=d.days||[]}catch(e){admMsg(e.message)}
+  const map=Object.fromEntries(VS.days.map(d=>[d.date,d]));const nOf=i=>{const d=new Date(today);d.setDate(d.getDate()-i);return(map[ymd(d)]||{}).n||0};
+  const sumN=(a,b)=>{let t=0;for(let i=a;i<b;i++)t+=nOf(i);return t};const t=nOf(0),y=nOf(1),w=sumN(0,7),m=sumN(0,30);
+  $('v-stats').innerHTML=`<div class="stat"><b>${t}</b><small>aujourd'hui</small></div><div class="stat"><b>${y}</b><small>hier</small></div><div class="stat"><b>${w}</b><small>7 derniers jours</small></div><div class="stat"><b>${m}</b><small>30 derniers jours</small></div>`;
+  vRender()}
+$('v-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.p===VS.period)return;VS.period=b.dataset.p;VS.sel=null;vRender()});
+$('v-rows').addEventListener('click',e=>{const r=e.target.closest('.vrow');if(!r)return;VS.sel=VS.sel===r.dataset.k?null:r.dataset.k;vRender();if(VS.sel&&innerWidth<820)$('v-pages-box').scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('v-reset').addEventListener('click',()=>{VS.sel=null;vRender()});
 
 /* ── Fidélité ── */
 const FID_N=7;
