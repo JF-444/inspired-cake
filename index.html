@@ -1929,9 +1929,12 @@ function renderAdmin(){
   $('day-title').textContent=longDate(ADM.sel);
   const day=O.filter(o=>o.date===ADM.sel).sort(byDate);
   $('day-list').innerHTML=day.length?day.map(o=>ocard(o,false)).join(''):'<p class="empty">Aucune commande ce jour.</p>';
-  $('req-list').innerHTML=req.length?req.map(o=>ocard(o,true)).join(''):'<p class="empty">Aucune nouvelle demande.</p>';
-  const nxt=O.filter(o=>o.status==="confirmee"&&o.date>=tStr).sort(byDate).slice(0,8);
-  $('next-list').innerHTML=nxt.length?nxt.map(o=>ocard(o,true)).join(''):'<p class="empty">Rien de prévu pour l\'instant.</p>'}
+  /* une commande déjà affichée dans la journée sélectionnée n'est pas répétée dans les listes ci-dessous */
+  const shown=n=>n?`<p class="empty">${n>1?`${n} autres sont affichées`:'Une autre est affichée'} dans la journée du ${longDate(ADM.sel).toLowerCase()}, plus haut.</p>`:'';
+  const reqO=req.filter(o=>o.date!==ADM.sel),reqH=req.length-reqO.length;
+  $('req-list').innerHTML=reqO.length?reqO.map(o=>ocard(o,true)).join('')+shown(reqH):(reqH?`<p class="empty">${reqH>1?`Les ${reqH} demandes sont affichées`:'La demande est affichée'} plus haut, dans la journée du ${longDate(ADM.sel).toLowerCase()}.</p>`:'<p class="empty">Aucune nouvelle demande.</p>');
+  const nxtAll=O.filter(o=>o.status==="confirmee"&&o.date>=tStr).sort(byDate).slice(0,8);const nxt=nxtAll.filter(o=>o.date!==ADM.sel),nxtH=nxtAll.length-nxt.length;
+  $('next-list').innerHTML=nxt.length?nxt.map(o=>ocard(o,true)).join('')+shown(nxtH):(nxtH?`<p class="empty">Les prochaines commandes sont affichées plus haut, dans la journée du ${longDate(ADM.sel).toLowerCase()}.</p>`:'<p class="empty">Rien de prévu pour l\'instant.</p>')}
 $('cal-grid').addEventListener('click',e=>{const b=e.target.closest('.day');if(!b)return;ADM.sel=b.dataset.d;const d=new Date(ADM.sel+"T12:00");ADM.y=d.getFullYear();ADM.m=d.getMonth();renderAdmin();if(innerWidth<980)$('day-title').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'})});
 $('m-prev').onclick=()=>{ADM.m--;if(ADM.m<0){ADM.m=11;ADM.y--}renderAdmin()};
 $('m-next').onclick=()=>{ADM.m++;if(ADM.m>11){ADM.m=0;ADM.y++}renderAdmin()};
