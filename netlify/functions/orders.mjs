@@ -36,8 +36,8 @@ export default async (req, context) => {
     const mode = b.mode === "livraison" ? "livraison" : "retrait";
     const order = {
       id: newId(), date, time: "", name, email: mail(b.email), contact: b.channel === "site" ? "Via le site" : "WhatsApp",
-      product: line(b.label, 120) || "Demande",
-      details: text(b.message, 2000),
+      product: line(b.label, 300) || "Demande",
+      details: text(b.message, 4000),
       price: price(b.price), status: "demande", mode,
       zone: mode === "livraison" ? line(b.zone, 60) : "",
       address: mode === "livraison" ? line(b.address, 160) : "",
@@ -68,7 +68,7 @@ export default async (req, context) => {
     const time = /^\d{2}:\d{2}$/.test(b.time || "") ? b.time : "";
     const order = {
       ...prev, id, date, time, name,
-      contact: line(b.contact, 80), email: b.email === undefined ? prev.email || "" : mail(b.email), product: line(b.product, 120), details: text(b.details, 2000),
+      contact: line(b.contact, 80), email: b.email === undefined ? prev.email || "" : mail(b.email), product: line(b.product, 300), details: text(b.details, 4000),
       price: price(b.price), status: STATUSES.includes(b.status) ? b.status : "confirmee",
       mode: b.mode === "livraison" ? "livraison" : "retrait",
       zone: line(b.zone, 60), address: line(b.address, 160),

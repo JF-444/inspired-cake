@@ -106,7 +106,39 @@ nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 .logo{font-family:var(--display);font-size:1.85rem;text-decoration:none;letter-spacing:.01em;white-space:nowrap;justify-self:center}
 .logo span{font-style:italic;color:var(--gold)}
 nav.top .btn{justify-self:end;padding:10px 18px;font-size:.92rem}
+.nav-right{justify-self:end;display:flex;align-items:center;gap:8px}
+.cart-btn{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--choco);background:var(--cream);border:1px solid var(--line);transition:transform .2s}
+.cart-btn svg{width:25px;height:25px}
+.cart-btn:hover{transform:translateY(-1px)}
+.cart-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--rasp);color:#fff;font:700 .72rem/20px var(--body);text-align:center;box-shadow:0 0 0 2px var(--blush)}
+.cart-btn.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.2) rotate(-8deg)}100%{transform:scale(1)}}
+.addrow{display:flex;flex-wrap:wrap;gap:10px}
+.addrow .btn svg{width:22px;height:22px;margin-right:2px}
+.addrow #m-add,.addrow #x-add{flex:1 1 240px;justify-content:center}
+.cart{padding-bottom:70px}
+.cart-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:26px;align-items:start;margin-top:22px}
+@media (max-width:900px){.cart-grid{grid-template-columns:1fr}}
+.cart-list{display:grid;gap:14px}
+.citem{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 18px 40px -34px rgba(74,42,34,.5)}
+.citem .ci{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--petal);color:var(--choco)}
+.citem.noel .ci{background:var(--pine);color:#e6c587}
+.citem .ci svg{width:28px;height:28px}
+.citem b{display:block;font:500 1.2rem var(--display);line-height:1.2}
+.citem p{margin:4px 0 0;color:var(--cocoa);font-size:.92rem}
+.citem .pr{font:500 1.15rem var(--display);white-space:nowrap;text-align:right}
+.citem .acts{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap}
+.citem .acts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:500 .86rem var(--body);color:var(--choco);cursor:pointer}
+.citem .acts button.rm{color:var(--rasp)}
+.cart-total{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--choco);color:var(--blush);border-radius:18px;padding:16px 20px}
+.cart-total b{font:500 1.6rem var(--display)} .cart-total small{display:block;opacity:.8}
+.cart-more{display:flex;flex-wrap:wrap;gap:10px}
+.cart-empty{display:grid;justify-items:center;text-align:center;gap:12px;background:var(--cream);border:1px dashed var(--line);border-radius:26px;padding:40px 20px;margin-top:22px}
+.cart-empty-ic svg{width:64px;height:64px;color:var(--gold)}
+.cart-empty p{margin:0;color:var(--cocoa)}
+#cart-done{margin-top:18px}
 @media (max-width:520px){.menu-btn .lbl{display:none}.logo{font-size:1.6rem}nav.top .btn{padding:9px 14px;font-size:.86rem}}
+@media (max-width:420px){nav.top .wrap{gap:6px}nav.top .logo{font-size:1.38rem}.cart-btn{width:38px;height:38px}.cart-btn svg{width:22px;height:22px}nav.top .btn{padding:8px 11px;font-size:.8rem}.nav-right{gap:6px}}
 
 /* ── Menu tiroir ── */
 .drawer{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .4s}
@@ -807,7 +839,10 @@ footer.site small{display:block;margin-top:6px}
       <button class="menu-btn" id="menu-btn" type="button" aria-controls="drawer" aria-expanded="false"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Menu</span></button>
     </div>
     <a class="logo" href="#accueil">Inspired <span>Cake</span></a>
-    <a class="btn btn-main" href="#commander">Commander</a>
+    <div class="nav-right">
+      <a class="cart-btn" href="#panier" id="cart-btn" aria-label="Mon panier"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 11.5h19l-1.5 15a2.4 2.4 0 0 1-2.4 2.2H10.4A2.4 2.4 0 0 1 8 26.5z"/><path d="M11.5 11.5V9a4.5 4.5 0 0 1 9 0v2.5"/><path d="M12.4 20.2h7.2l-1 4.8h-5.2z"/><path d="M12 20.2a4 4 0 0 1 8 0"/><circle cx="16" cy="15.3" r="1" fill="currentColor" stroke="none"/></svg><span class="cart-n" id="cart-n" hidden>0</span></a>
+      <a class="btn btn-main" href="#commander">Commander</a>
+    </div>
   </div>
 </nav>
 
@@ -824,6 +859,7 @@ footer.site small{display:block;margin-top:6px}
       <a href="#livraison"><b>Livraison</b><small>Retrait à Chanteloup-les-Vignes ou livraison</small></a>
       <a href="#histoire"><b>Mon histoire</b><small>D'une passion à vos cœurs</small></a>
       <a href="#commander"><b>Commander</b><small>Composez votre gâteau</small></a>
+      <a href="#panier"><b>Mon panier</b><small>Vos articles, une seule demande</small></a>
       <a href="#fidelite"><b>Carte de fidélité</b><small>7 commandes = -15 % sur la suivante</small></a>
       <a href="#faq"><b>Questions fréquentes</b><small>Commande, retrait, livraison, saveurs</small></a>
       <a href="#contact"><b>On reste en contact</b><small>Suivre les créations sur Instagram</small></a>
@@ -1105,22 +1141,12 @@ footer.site small{display:block;margin-top:6px}
         </div>
         <span class="fs-title">Remise</span>
         <div class="xday"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c587" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><text x="12" y="18.5" text-anchor="middle" font-size="7" fill="#e6c587" stroke="none" font-family="Georgia,serif">24</text></svg><span><b>Jeudi 24 décembre</b><small>Même date pour toutes les commandes de Noël</small></span></div>
-        <div class="dl" id="dl-noel"></div>
-        <label>Prénom <input type="text" id="x-name" autocomplete="given-name" placeholder="Votre prénom" maxlength="40"></label>
-        <label>Vos envies <textarea id="x-notes" maxlength="800" placeholder="Un message à écrire, une allergie…"></textarea></label>
-        <div class="estimate"><div><small>Estimation</small><br><small id="x-est-note">Noël 2026</small></div><b id="x-est-val">20 €</b></div>
-        <div><p class="hint" style="margin-bottom:6px">Votre message :</p><div class="msg" id="x-msg"></div></div>
-                <p class="err" id="x-err" role="alert" hidden></p>
-        <div class="site-send">
-          <label>Votre e-mail <span class="lbl-note">(réponse et carte de fidélité)</span><input type="email" id="x-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></label>
-          <button class="btn btn-main" type="button" id="x-site">Envoyer ma demande</button>
-          <p class="hint">Votre demande arrive directement chez Inspired Cake. Votre adresse sert à vous répondre et à tamponner votre <a href="#fidelite">carte de fidélité</a>.</p>
-        </div>
-        <p class="done" id="x-done" role="status" hidden></p>
-        <p class="or-line"><span>ou</span></p>
-        <a class="btn btn-wa" id="x-wa" href="https://wa.me/33641010123" target="_blank" rel="noopener"><span class="ic wa" aria-hidden="true"></span>Réserver sur WhatsApp</a>
-        <a class="btn btn-line" id="x-ig" href="https://ig.me/m/inspiredcake" target="_blank" rel="noopener">Ou par message Instagram</a>
-        <p class="hint">Pensez à réserver vos douceurs avant le 21 décembre.</p>
+        <label>Vos envies <span class="lbl-note">(facultatif)</span><textarea id="x-notes" maxlength="800" placeholder="Un message à écrire, une allergie…"></textarea></label>
+        <div class="estimate"><div><small>Prix de l'article</small><br><small id="x-est-note">Remise le 24 décembre</small></div><b id="x-est-val">20 €</b></div>
+        <p class="err" id="x-err" role="alert" hidden></p>
+        <div class="addrow"><button class="btn btn-main" type="button" id="x-add"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 11.5h19l-1.5 15a2.4 2.4 0 0 1-2.4 2.2H10.4A2.4 2.4 0 0 1 8 26.5z"/><path d="M11.5 11.5V9a4.5 4.5 0 0 1 9 0v2.5"/><path d="M12.4 20.2h7.2l-1 4.8h-5.2z"/><path d="M12 20.2a4 4 0 0 1 8 0"/><circle cx="16" cy="15.3" r="1" fill="currentColor" stroke="none"/></svg>Ajouter au panier</button><button class="btn btn-line" type="button" id="x-cancel" hidden>Annuler la modification</button></div>
+        <p class="done ok" id="x-done" role="status" hidden></p>
+        <p class="hint">Pensez à réserver vos douceurs avant le 21 décembre. Vous pouvez aussi ajouter un gâteau classique dans le même panier.</p>
       </form>
     </div>
   </section>
@@ -1153,7 +1179,7 @@ footer.site small{display:block;margin-top:6px}
     <div class="wrap">
       <div class="page-head"><span class="eyebrow">Questions fréquentes</span><h2>Tout savoir <em>avant de commander</em></h2></div>
       <div class="faq-list">
-        <details open><summary>Comment passer commande&nbsp;?</summary><div><p>Rendez-vous sur la page <a href="#commander">Commander</a> : choisissez votre gâteau, la saveur, la date, puis le retrait ou la livraison. Envoyez ensuite votre demande directement depuis le site avec votre e-mail, ou ouvrez-la déjà rédigée dans WhatsApp ou Instagram.</p></div></details>
+        <details open><summary>Comment passer commande&nbsp;?</summary><div><p>Sur la page <a href="#commander">Commander</a>, composez votre gâteau (saveur, taille, date) et ajoutez-le au panier. Vous pouvez ajouter plusieurs douceurs, y compris celles de Noël. Dans <a href="#panier">votre panier</a>, vérifiez ou modifiez vos articles, choisissez le retrait ou la livraison, puis envoyez une seule demande par le site, WhatsApp ou Instagram.</p></div></details>
         <details><summary>Combien de temps à l'avance faut-il commander&nbsp;?</summary><div><p>Au plus tard 2 jours avant votre événement. Pour une grande occasion, n'hésitez pas à réserver plus tôt.</p></div></details>
         <details><summary>Ma commande est-elle confirmée dès l'envoi du message&nbsp;?</summary><div><p>Pas encore : votre message est une demande. Inspired Cake vous répond pour valider les détails et la date, et vous envoie la confirmation avec les informations de paiement.</p></div></details>
         <details><summary>Faut-il verser un acompte&nbsp;? Comment payer&nbsp;?</summary><div><p>Oui, un acompte de 40 % est demandé pour valider la commande. Le paiement se fait par PayPal ou par virement bancaire : les coordonnées vous sont envoyées avec la confirmation. Les espèces peuvent être acceptées, à condition de le signaler en amont.</p></div></details>
@@ -1181,8 +1207,8 @@ footer.site small{display:block;margin-top:6px}
         <span class="eyebrow">Commander</span>
         <h2>Votre gâteau, <em>en trois clics</em></h2>
         <ol>
-          <li>Composez votre commande : produit, saveur, date, retrait ou livraison.</li>
-          <li>Envoyez votre demande depuis le site avec votre e-mail, ou sur WhatsApp : le message est déjà écrit.</li>
+          <li>Composez votre gâteau et ajoutez-le au panier. Ajoutez-en d'autres si vous le souhaitez.</li>
+          <li>Dans votre panier, vérifiez, modifiez, puis envoyez une seule demande : par le site, WhatsApp ou Instagram.</li>
           <li>Je vous réponds pour confirmer.</li>
         </ol>
         <a class="xmas-cta xmas-only" href="#noel">
@@ -1242,28 +1268,54 @@ footer.site small{display:block;margin-top:6px}
           <select id="i-flav" hidden aria-hidden="true"></select>
         </div>
 
-        <span class="fs-title">Date et remise</span>
-        <div class="two">
-          <label>Date souhaitée <span class="lbl-note">(2 jours minimum)</span><input type="date" id="date"></label>
-          <label>Prénom <input type="text" id="name" autocomplete="given-name" placeholder="Votre prénom" maxlength="40"></label>
-        </div>
-        <div class="dl" id="dl-main"></div>
-        <label>Vos envies <textarea id="notes" maxlength="800" placeholder="Texte à écrire, couleurs, thème, allergies…"></textarea></label>
-
-        <div class="estimate"><div><small>Estimation</small><br><small id="est-note">hors décoration particulière</small></div><b id="est-val">50 €</b></div>
-        <div><p class="hint" style="margin-bottom:6px">Votre message :</p><div class="msg" id="msg"></div></div>
-                <p class="err" id="send-err" role="alert" hidden></p>
-        <div class="site-send">
-          <label>Votre e-mail <span class="lbl-note">(réponse et carte de fidélité)</span><input type="email" id="m-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></label>
-          <button class="btn btn-main" type="button" id="m-site">Envoyer ma demande</button>
-          <p class="hint">Votre demande arrive directement chez Inspired Cake. Votre adresse sert à vous répondre et à tamponner votre <a href="#fidelite">carte de fidélité</a>.</p>
-        </div>
-        <p class="done" id="done" role="status" hidden></p>
-        <p class="or-line"><span>ou</span></p>
-        <a class="btn btn-wa" id="send-wa" href="https://wa.me/33641010123" target="_blank" rel="noopener"><span class="ic wa" aria-hidden="true"></span>Envoyer sur WhatsApp</a>
-        <a class="btn btn-line" id="send-ig" href="https://ig.me/m/inspiredcake" target="_blank" rel="noopener">Ou par message Instagram</a>
-        <p class="hint">Sur WhatsApp, le message est déjà rempli. Sur Instagram, il est copié : collez-le puis envoyez.</p>
+        <span class="fs-title">Date souhaitée</span>
+        <label>Date <span class="lbl-note">(2 jours minimum)</span><input type="date" id="date"></label>
+        <label>Vos envies pour ce gâteau <span class="lbl-note">(facultatif)</span><textarea id="notes" maxlength="800" placeholder="Texte à écrire, couleurs, thème, allergies…"></textarea></label>
+        <div class="estimate"><div><small>Prix de l'article</small><br><small id="est-note">hors décoration particulière</small></div><b id="est-val">50 €</b></div>
+        <p class="err" id="send-err" role="alert" hidden></p>
+        <div class="addrow"><button class="btn btn-main" type="button" id="m-add"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 11.5h19l-1.5 15a2.4 2.4 0 0 1-2.4 2.2H10.4A2.4 2.4 0 0 1 8 26.5z"/><path d="M11.5 11.5V9a4.5 4.5 0 0 1 9 0v2.5"/><path d="M12.4 20.2h7.2l-1 4.8h-5.2z"/><path d="M12 20.2a4 4 0 0 1 8 0"/><circle cx="16" cy="15.3" r="1" fill="currentColor" stroke="none"/></svg>Ajouter au panier</button><button class="btn btn-line" type="button" id="m-cancel" hidden>Annuler la modification</button></div>
+        <p class="done ok" id="done" role="status" hidden></p>
+        <p class="hint">Ajoutez autant de douceurs que vous voulez, puis envoyez une seule demande depuis votre panier.</p>
       </form>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ PANIER ═══ -->
+<div class="view" data-view="panier" hidden>
+  <section class="cart">
+    <div class="wrap">
+      <div class="page-head"><span class="eyebrow">Mon panier</span><h2>Votre <em>commande</em></h2><p>Vérifiez vos douceurs, modifiez-les si besoin, puis envoyez une seule demande.</p></div>
+      <p class="done ok" id="cart-done" role="status" hidden></p>
+      <div class="cart-empty" id="cart-empty">
+        <span class="cart-empty-ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 11.5h19l-1.5 15a2.4 2.4 0 0 1-2.4 2.2H10.4A2.4 2.4 0 0 1 8 26.5z"/><path d="M11.5 11.5V9a4.5 4.5 0 0 1 9 0v2.5"/><path d="M12.4 20.2h7.2l-1 4.8h-5.2z"/><path d="M12 20.2a4 4 0 0 1 8 0"/><circle cx="16" cy="15.3" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <p>Votre panier est vide pour l'instant.</p>
+        <div class="cart-more"><a class="btn btn-main" href="#commander">Composer un gâteau</a><a class="btn btn-line xmas-only" href="#noel">Douceurs de Noël</a></div>
+      </div>
+      <div class="cart-grid" id="cart-full" hidden>
+        <div class="cart-list">
+          <div id="cart-items"></div>
+          <div class="cart-total" id="cart-total"></div>
+          <div class="cart-more"><a class="btn btn-line" href="#commander">+ Ajouter un gâteau</a><a class="btn btn-line xmas-only" href="#noel">+ Ajouter une douceur de Noël</a></div>
+        </div>
+        <form class="builder" id="cart-form" novalidate>
+          <span class="fs-title" style="margin-top:0">Vos coordonnées</span>
+          <label>Prénom <input type="text" id="name" autocomplete="given-name" placeholder="Votre prénom" maxlength="40"></label>
+          <div class="dl" id="dl-cart"></div>
+          <label>Une précision pour toute la commande&nbsp;? <span class="lbl-note">(facultatif)</span><textarea id="cart-notes" maxlength="600" placeholder="Horaire de retrait souhaité, question…"></textarea></label>
+          <div><p class="hint" style="margin-bottom:6px">Votre message :</p><div class="msg" id="msg"></div></div>
+          <p class="err" id="cart-err" role="alert" hidden></p>
+          <div class="site-send">
+            <label>Votre e-mail <span class="lbl-note">(réponse et carte de fidélité)</span><input type="email" id="m-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></label>
+            <button class="btn btn-main" type="button" id="m-site">Envoyer ma demande</button>
+            <p class="hint">Votre demande arrive directement chez Inspired Cake. Votre adresse sert à vous répondre et à tamponner votre <a href="#fidelite">carte de fidélité</a>.</p>
+          </div>
+          <p class="or-line"><span>ou</span></p>
+          <a class="btn btn-wa" id="send-wa" href="https://wa.me/33641010123" target="_blank" rel="noopener"><span class="ic wa" aria-hidden="true"></span>Envoyer sur WhatsApp</a>
+          <a class="btn btn-line" id="send-ig" href="https://ig.me/m/inspiredcake" target="_blank" rel="noopener">Ou par message Instagram</a>
+          <p class="hint">Sur WhatsApp, le message est déjà rempli. Sur Instagram, il est copié : collez-le puis envoyez.</p>
+        </form>
+      </div>
     </div>
   </section>
 </div>
@@ -1536,7 +1588,7 @@ drawer.addEventListener('click',e=>{if(e.target.closest('a'))closeDrawer(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))closeDrawer(true)});
 
 /* ── Pages ── */
-const VIEWS=["accueil","noel","realisations","carte","livraison","histoire","fidelite","faq","commander","gestion"];
+const VIEWS=["accueil","noel","realisations","carte","livraison","histoire","fidelite","faq","commander","panier","gestion"];
 let current="";
 function route(){
   let h=decodeURIComponent(location.hash.slice(1)),anchor=null;
@@ -1736,7 +1788,6 @@ function copyForIg(txt,msgEl,doneEl){const ok=()=>{doneEl.textContent="Message c
 
 /* ── Commande ── */
 let prod="layer",cupSel=[],PHOTO={url:null,state:"none"};
-const dlMain=Delivery($("dl-main"),()=>update());
 function fillFlav(sel,groups,otherLabel){sel.innerHTML=Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.map(x=>`<option>${x}</option>`).join('')}</optgroup>`).join('')+`<option value="${OTHER}">${otherLabel}</option>`}
 $('l-size').innerHTML=LAYER_SIZES.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
 fillFlav($('l-flav'),LAYER_FLAV,"Autre (préciser)…");
@@ -1776,51 +1827,37 @@ $('up-del').addEventListener('click',resetPhoto);
 
 function frDate(v){if(!v)return"";const d=new Date(v+"T12:00");return isNaN(d)?"":d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}
 const lower=s=>s.charAt(0).toLowerCase()+s.slice(1);
-function compose(){
-  const date=$('date').value,name=$('name').value.trim(),notes=$('notes').value.trim();
-  let price=null,label="",lines=["Bonjour Inspired Cake !"],flav="";
+function mainItem(){
+  const date=$('date').value,notes=$('notes').value.trim();
+  let price=null,label="",line="",extra=[],flav="";
   if(prod==="layer"){const s=LAYER_SIZES[+$('l-size').value];price=s[1];const fv=$('l-flav').value;
     flav=fv===OTHER?($('l-other').value.trim()||"à préciser"):fv.replace(/ \(\+5 €\)/,'');if(price!==null&&/\+5/.test(fv))price+=5;
-    lines.push(`Je souhaiterais commander un layer cake de ${s[0]}, saveur ${lower(flav)}.`);label=`Layer cake ${s[0]} · ${flav}`;
-    const m=$('l-model').value;if(m!=="")lines.push(`Modèle d'inspiration : « ${WORKS[m].t} »`);
-    if(PHOTO.state==="ok")lines.push(`Ma photo d'inspiration : ${PHOTO.url}`);else if(PHOTO.state==="failed"||PHOTO.state==="uploading")lines.push("Je vous envoie ma photo d'inspiration dans la conversation.")}
+    line=`Un layer cake de ${s[0]}, saveur ${lower(flav)}`;label=`Layer cake ${s[0]} · ${flav}`;
+    const m=$('l-model').value;if(m!=="")extra.push(`Modèle d'inspiration : « ${WORKS[m].t} »`);
+    if(PHOTO.state==="ok")extra.push(`Photo d'inspiration : ${PHOTO.url}`);else if(PHOTO.state==="failed")extra.push("Photo d'inspiration envoyée dans la conversation")}
   else if(prod==="cup"){const i=+$('c-size').value,s=CUP_SIZES[i];const fl=cupSel.length?cupSel.map(lower).join(", "):"à préciser";
-    if(s[2]===0){const q=Math.max(1,parseInt($('c-qty').value)||1);price=q*2.5;lines.push(`Je souhaiterais commander ${q} cupcake${q>1?'s':''} à l'unité. Parfums : ${fl}.`);label=`${q} cupcakes · ${fl}`}
-    else{price=s[1];const nm=s[0].split(' · ')[0];const miss=s[2]-cupSel.length;lines.push(`Je souhaiterais commander des cupcakes : ${lower(nm)} (${s[2]} parfum${s[2]>1?'s':''}). Parfums : ${fl}${cupSel.length&&miss>0?` (+ ${miss} à préciser)`:''}.`);label=`${nm} · ${fl}`}}
-  else{const parts=parseInt($('i-parts').value)||0;const fv=$('i-flav').value;flav=fv===OTHER?($('i-other').value.trim()||"à définir ensemble"):fv.replace(/ \(\+5 €\)/,'');
-    lines.push(`Je souhaiterais une création Inspired${parts?` pour ${parts} parts environ`:''}, saveur ${lower(flav)}.`);label=`Création Inspired${parts?` ${parts} parts`:''} · ${flav}`}
-  if(date)lines.push(`Pour le ${frDate(date)}.`);
-  const D=dlMain.state();const fee=D.fee,feeKnown=D.feeKnown;lines.push(D.line);
-  if(notes)lines.push(`Détails : ${notes}`);
-  const total=price!=null&&feeKnown?price+(fee||0):null;
-  if(total!=null)lines.push(`Estimation du site : ${euro(total)}${D.mode==="livraison"?" livraison comprise":""}.`);
-  const em=$('m-email').value.trim();if(EMAIL_RE.test(em))lines.push(`E-mail (carte de fidélité) : ${em}`);
-  lines.push(name?`Merci ! ${name}`:"Merci !");
-  return{txt:lines.join("\n"),price,fee,feeKnown,total,label,date,name,notes,D,email:EMAIL_RE.test(em)?em:""}}
-function update(){const c=compose();$('msg').textContent=c.txt;$('send-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;
-  let v,note="hors décoration particulière";
-  if(prod==="inspired")v="Sur devis";
-  else if(c.price==null)v="Sur devis";
-  else if(!c.feeKnown){v=euro(c.price);note="+ livraison sur devis"}
-  else{v=euro(c.total);if(c.D.mode==="livraison")note=`dont ${c.fee} € de livraison`}
-  $('est-val').textContent=v;$('est-note').textContent=note;$('send-err').hidden=true;
-  $('send-wa').classList.toggle('busy',PHOTO.state==="uploading")}
-['l-size','l-flav','l-other','l-model','c-size','c-qty','i-parts','i-flav','i-other','date','name','notes','m-email'].forEach(id=>$(id).addEventListener('input',update));
+    if(s[2]===0){const q=Math.max(1,parseInt($('c-qty').value)||1);price=q*2.5;line=`${q} cupcake${q>1?'s':''} à l'unité, parfums : ${fl}`;label=`${q} cupcakes · ${fl}`}
+    else{price=s[1];const nm=s[0].split(' · ')[0];const miss=s[2]-cupSel.length;line=`Cupcakes : ${lower(nm)} (${s[2]} parfum${s[2]>1?'s':''}), parfums : ${fl}${cupSel.length&&miss>0?` (+ ${miss} à préciser)`:''}`;label=`${nm} · ${fl}`}}
+  else{const parts=parseInt($('i-parts').value)||0;flav=$('i-other').value.trim()||"à définir ensemble";
+    line=`Une création Inspired${parts?` pour ${parts} parts environ`:''}, saveur ${lower(flav)}`;label=`Création Inspired${parts?` ${parts} parts`:''} · ${flav}`}
+  return{kind:"main",prod,label,line,extra,price,date,notes,photo:PHOTO.state==="ok"?PHOTO.url:"",
+    snap:{prod,lSize:$('l-size').value,lFlav:$('l-flav').value,lOther:$('l-other').value,lModel:$('l-model').value,cSize:$('c-size').value,cQty:$('c-qty').value,cupSel:[...cupSel],iParts:$('i-parts').value,iOther:$('i-other').value,date,notes,photo:{...PHOTO}}}}
+function update(){const it=mainItem();
+  $('est-val').textContent=it.price==null?"Sur devis":euro(it.price);
+  $('est-note').textContent=prod==="inspired"?"création sur devis":"hors décoration particulière";
+  $('send-err').hidden=true;$('m-add').classList.toggle('busy',PHOTO.state==="uploading")}
+['l-size','l-flav','l-other','l-model','c-size','c-qty','i-parts','i-other','date','notes'].forEach(id=>$(id).addEventListener('input',update));
 $('builder').addEventListener('submit',e=>e.preventDefault());
-let lastSent="";
-$('send-wa').addEventListener('click',e=>{const c=compose(),err=$('send-err');
-  const stop=(t,el)=>{e.preventDefault();err.textContent=t;err.hidden=false;if(el)el.focus()};
+$('m-add').addEventListener('click',()=>{const err=$('send-err');const stop=(t,el)=>{err.textContent=t;err.hidden=false;$('done').hidden=true;if(el)el.focus()};
   if(PHOTO.state==="uploading")return stop("Patientez quelques secondes, la photo s'envoie…");
-  if(!c.date)return stop("Choisissez la date souhaitée.",$('date'));
-  if(c.name.length<2)return stop("Indiquez votre prénom.",$('name'));
-  $('send-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;
-  if(c.txt!==lastSent){lastSent=c.txt;
-    sendRecord({product:prod,label:c.label,date:c.date,name:c.name,email:c.email,channel:"whatsapp",mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total,notes:c.notes,photo:PHOTO.url||"",message:c.txt,site:""})}});
-$('send-ig').addEventListener('click',()=>copyForIg(compose().txt,$('msg'),$('done')));
-wireSiteSend("m",()=>{const c=compose();return{...c,kind:"Commande",dateLabel:c.date?frDate(c.date):"",photo:PHOTO.url}},
-  c=>PHOTO.state==="uploading"?["Patientez quelques secondes, la photo s'envoie…"]:!c.date?["Choisissez la date souhaitée.",$('date')]:c.name.length<2?["Indiquez votre prénom.",$('name')]:null,
-  $('send-err'),$('done'),
-  (c,email)=>sendRecord({product:prod,label:c.label,date:c.date,name:c.name,email,channel:"site",mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total,notes:c.notes,photo:PHOTO.url||"",message:c.txt,site:""}));
+  const it=mainItem();
+  if(!it.date)return stop("Choisissez la date souhaitée.",$('date'));
+  if(it.date<$('date').min)return stop("Choisissez une date au moins 2 jours après aujourd'hui.",$('date'));
+  const wasEdit=EDIT&&EDIT.kind==="main";addToCart(it);
+  if(wasEdit)return;
+  resetPhoto();$('notes').value="";update();
+  addedMsg($('done'))});
+$('m-cancel').addEventListener('click',()=>{endEdit();location.hash="#panier"});
 $('soon-order').addEventListener('click',()=>setProduct("inspired"));
 document.querySelectorAll('[data-preset="decouverte"]').forEach(a=>a.addEventListener('click',()=>{setProduct("cup");setCupSize(0)}));
 renderCupFlavs();setProduct("layer");
@@ -1842,46 +1879,99 @@ const xMax=()=>Math.min(X_LOTS[+$('x-lot').value]/6*2,X_CUP_FLAV.length);
 function xRenderCup(){const max=xMax();xSel=xSel.slice(0,max);
   $('x-cup-flavs').innerHTML=X_CUP_FLAV.map(f=>{const on=xSel.includes(f);return `<button type="button" class="chip" data-f="${esc(f)}" aria-pressed="${on}" ${!on&&xSel.length>=max?'disabled':''}>${f}</button>`}).join('');
   $('x-cup-hint').innerHTML=`Lot de ${X_LOTS[+$('x-lot').value]} : choisissez <b>${max} parfum${max>1?'s':''}</b> · ${xSel.length}/${max} sélectionné${xSel.length>1?'s':''}`}
-const dlNoel=Delivery($("dl-noel"),()=>xUpdate());
 function setX(p){xprod=p;document.querySelectorAll('#x-seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.x===p));
   $('x-fs-gateau').hidden=p==="cup";$('x-fs-cup').hidden=p!=="cup";
   if(p!=="cup")$('x-size').innerHTML=X_SIZES[p].map((s,i)=>`<option value="${i}">${s[0]} · ${s[1]} €</option>`).join('');
   xUpdate()}
-function xCompose(){const name=$('x-name').value.trim(),notes=$('x-notes').value.trim();let price,label,lines=["Bonjour Inspired Cake !"];
+function noelItem(){const notes=$('x-notes').value.trim();let price,label,line;
   if(xprod==="cup"){const n=X_LOTS[+$('x-lot').value],max=xMax();price=n*3;const fl=xSel.length?xSel.map(lower).join(", "):"à préciser";
-    lines.push(`Je souhaiterais réserver des cupcakes de Noël : lot de ${n} (${max} parfums). Parfums : ${fl}${xSel.length&&xSel.length<max?` (+ ${max-xSel.length} à préciser)`:''}.`);label=`Noël · Cupcakes lot de ${n} · ${fl}`}
+    line=`Cupcakes de Noël : lot de ${n} (${max} parfums), parfums : ${fl}${xSel.length&&xSel.length<max?` (+ ${max-xSel.length} à préciser)`:''}`;label=`Noël · Cupcakes lot de ${n} · ${fl}`}
   else{const sz=X_SIZES[xprod][+$('x-size').value],f=X_FLAV[+$('x-flav').value];price=sz[1];
-    lines.push(`Je souhaiterais réserver une bûche roulée ${f[0]} (${f[1]}) de ${sz[0]}.`);label=`Noël · Bûche ${f[0]} ${sz[0]}`}
-  lines.push(`Pour le ${NOEL.dayLabel}.`);
-  const D=dlNoel.state();lines.push(D.line);
-  if(notes)lines.push(`Détails : ${notes}`);
-  const total=D.feeKnown?price+D.fee:null;
-  lines.push(total!=null?`Estimation du site : ${euro(total)}${D.mode==="livraison"?" livraison comprise":""}.`:`Estimation du site : ${euro(price)} + livraison sur devis.`);
-  const em=$('x-email').value.trim();if(EMAIL_RE.test(em))lines.push(`E-mail (carte de fidélité) : ${em}`);
-  lines.push(name?`Merci ! ${name}`:"Merci !");
-  return{txt:lines.join("\n"),price,total,label,name,notes,D,email:EMAIL_RE.test(em)?em:""}}
-function xUpdate(){const c=xCompose();$('x-msg').textContent=c.txt;$('x-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;
-  $('x-est-val').textContent=euro(c.total!=null?c.total:c.price);
-  $('x-est-note').textContent=c.D.mode==="livraison"?(c.D.feeKnown?`dont ${c.D.fee} € de livraison`:"+ livraison sur devis"):"Retrait le 24 décembre";
-  $('x-err').hidden=true;$('x-wa').classList.toggle('busy',xClosed)}
+    line=`Une bûche ${f[0]} (${f[1]}), ${sz[0]}`;label=`Noël · Bûche ${f[0]} ${sz[0]}`}
+  return{kind:"noel",prod:"noel-"+xprod,label,line,extra:[],price,date:NOEL.day,notes,photo:"",
+    snap:{xprod,xSize:$('x-size').value,xFlav:$('x-flav').value,xLot:$('x-lot').value,xSel:[...xSel],notes}}}
+function xUpdate(){const it=noelItem();$('x-est-val').textContent=euro(it.price);$('x-err').hidden=true;$('x-add').classList.toggle('busy',xClosed)}
 $('x-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setX(b.dataset.x)});
-['x-size','x-flav','x-lot','x-name','x-notes','x-email'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='x-lot')xRenderCup();xUpdate()}));
+['x-size','x-flav','x-lot','x-notes'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='x-lot')xRenderCup();xUpdate()}));
 $('x-cup-flavs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;const f=b.dataset.f;xSel=xSel.includes(f)?xSel.filter(x=>x!==f):[...xSel,f];xRenderCup();xUpdate()});
 document.querySelectorAll('.xcard [data-x]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setX(a.dataset.x);$('x-form-bloc').scrollIntoView({behavior:reduceMotion?'auto':'smooth'})}));
 $('xform').addEventListener('submit',e=>e.preventDefault());
-let xLast="";
-$('x-wa').addEventListener('click',e=>{const c=xCompose(),err=$('x-err');const stop=(t,el)=>{e.preventDefault();err.textContent=t;err.hidden=false;if(el)el.focus()};
+$('x-add').addEventListener('click',()=>{const err=$('x-err');const stop=t=>{err.textContent=t;err.hidden=false;$('x-done').hidden=true};
   if(xClosed)return stop("Les réservations de Noël sont closes.");
   if(xprod==="cup"&&!xSel.length)return stop("Choisissez au moins un parfum.");
-  if(c.name.length<2)return stop("Indiquez votre prénom.",$('x-name'));
-  $('x-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;
-  if(c.txt!==xLast){xLast=c.txt;sendRecord({product:"noel-"+xprod,label:c.label,date:NOEL.day,name:c.name,email:c.email,channel:"whatsapp",mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total,notes:c.notes,photo:"",message:c.txt,site:""})}});
-$('x-ig').addEventListener('click',()=>copyForIg(xCompose().txt,$('x-msg'),$('x-done')));
-wireSiteSend("x",()=>({...xCompose(),kind:"Noël",dateLabel:NOEL.dayLabel,photo:""}),
-  c=>xClosed?["Les réservations de Noël sont closes."]:(xprod==="cup"&&!xSel.length)?["Choisissez au moins un parfum."]:c.name.length<2?["Indiquez votre prénom.",$('x-name')]:null,
-  $('x-err'),$('x-done'),
-  (c,email)=>sendRecord({product:"noel-"+xprod,label:c.label,date:NOEL.day,name:c.name,email,channel:"site",mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total,notes:c.notes,photo:"",message:c.txt,site:""}));
+  const wasEdit=EDIT&&EDIT.kind==="noel";addToCart(noelItem());
+  if(wasEdit)return;
+  $('x-notes').value="";addedMsg($('x-done'))});
+$('x-cancel').addEventListener('click',()=>{endEdit();location.hash="#panier"});
 xRenderCup();setX("buche");
+
+/* ── Panier : plusieurs douceurs, une seule demande ── */
+const CART_KEY="ic-cart";let CART=[],EDIT=null;
+try{CART=JSON.parse(localStorage.getItem(CART_KEY)||"[]");if(!Array.isArray(CART))CART=[]}catch(e){CART=[]}
+CART=CART.filter(it=>it.kind!=="noel"||!xClosed);
+const ICO={main:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20v-6h14v6M7 14v-3h10v3M12 11V7"/><path d="M12 7c-1-1.2-1-2.6 0-4 1 1.4 1 2.8 0 4z"/></svg>',
+  cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12l-1.6 8.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M12 6V4"/><circle cx="12" cy="3.4" r=".9" fill="currentColor"/></svg>',
+  noel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>'};
+function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(CART))}catch(e){}renderCart()}
+function addToCart(it){
+  if(EDIT){const k=CART.findIndex(x=>x.id===EDIT.id);if(k>=0)CART[k]={...it,id:EDIT.id};else CART.push({...it,id:Date.now()});endEdit();saveCart();location.hash="#panier";return}
+  CART.push({...it,id:Date.now()+Math.floor(Math.random()*1000)});saveCart();
+  const b=$('cart-btn');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function addedMsg(el){el.innerHTML=`Ajouté au panier ✓ · <a href="#panier">Voir mon panier (${CART.length})</a> ou continuez à ajouter des douceurs.`;el.hidden=false}
+function endEdit(){EDIT=null;$('m-add').lastChild.textContent="Ajouter au panier";$('x-add').lastChild.textContent="Ajouter au panier";$('m-cancel').hidden=true;$('x-cancel').hidden=true}
+function editItem(id){const it=CART.find(x=>x.id===id);if(!it)return;EDIT={id,kind:it.kind};const s=it.snap||{};
+  if(it.kind==="noel"){location.hash="#noel";setX(s.xprod||"buche");if(s.xSize!=null)$('x-size').value=s.xSize;if(s.xFlav!=null)$('x-flav').value=s.xFlav;if(s.xLot!=null)$('x-lot').value=s.xLot;xSel=s.xSel||[];xRenderCup();$('x-notes').value=s.notes||"";xUpdate();
+    $('x-add').lastChild.textContent="Mettre à jour l'article";$('x-cancel').hidden=false;$('x-done').hidden=true;setTimeout(()=>$('x-form-bloc').scrollIntoView({behavior:reduceMotion?'auto':'smooth'}),120)}
+  else{location.hash="#commander";setProduct(s.prod||"layer");
+    if(s.lSize!=null)$('l-size').value=s.lSize;if(s.lFlav!=null)$('l-flav').value=s.lFlav;$('l-other').value=s.lOther||"";$('l-other-wrap').hidden=$('l-flav').value!==OTHER;if(s.lModel!=null)$('l-model').value=s.lModel;
+    cupSel=s.cupSel||[];if(s.cSize!=null)setCupSize(+s.cSize);$('c-qty').value=s.cQty||6;$('i-parts').value=s.iParts||"";$('i-other').value=s.iOther||"";
+    $('date').value=s.date||"";$('notes').value=s.notes||"";
+    if(s.photo&&s.photo.state==="ok"){PHOTO={url:s.photo.url,state:"ok"};$('up-ph').textContent="✓";$('up-title').textContent="Photo ajoutée ✓";$('up-sub').textContent="Le lien de la photo sera dans votre message.";$('up-del').hidden=false}else resetPhoto();
+    update();$('m-add').lastChild.textContent="Mettre à jour l'article";$('m-cancel').hidden=false;$('done').hidden=true;setTimeout(()=>$('builder').scrollIntoView({behavior:reduceMotion?'auto':'smooth'}),120)}}
+const dateTxt=d=>d===NOEL.day?NOEL.dayLabel:frDate(d);
+function renderCart(){const n=CART.length;$('cart-n').textContent=n;$('cart-n').hidden=!n;
+  $('cart-btn').setAttribute('aria-label',n?`Mon panier, ${n} article${n>1?'s':''}`:"Mon panier");
+  $('cart-empty').hidden=!!n;$('cart-full').hidden=!n;
+  $('cart-items').innerHTML=CART.map(it=>`<div class="citem${it.kind==="noel"?' noel':''}"><span class="ci">${it.kind==="noel"?ICO.noel:it.prod==="cup"?ICO.cup:ICO.main}</span>
+    <div><b>${esc(it.label)}</b><p>${it.kind==="noel"?"Noël · ":""}Le ${esc(dateTxt(it.date))}</p>${it.notes?`<p>« ${esc(it.notes)} »</p>`:''}${it.photo?'<p>Photo d\'inspiration jointe</p>':''}</div>
+    <span class="pr">${it.price==null?"Sur devis":euro(it.price)}</span>
+    <div class="acts"><button type="button" data-ed="${it.id}">Modifier</button><button type="button" class="rm" data-rm="${it.id}">Retirer</button></div></div>`).join('');
+  const known=CART.filter(i=>i.price!=null).reduce((a,i)=>a+i.price,0),unk=CART.some(i=>i.price==null);
+  $('cart-total').innerHTML=`<span>Estimation<small>${n} article${n>1?'s':''}${unk?' · création Inspired sur devis':''}${cartD().mode==="livraison"?' · + livraison sur devis':''}</small></span><b>${euro(known)}${unk?' +':''}</b>`;
+  cartUpdate()}
+$('cart-items').addEventListener('click',e=>{const ed=e.target.closest('[data-ed]'),rm=e.target.closest('[data-rm]');
+  if(ed)editItem(+ed.dataset.ed);
+  if(rm){CART=CART.filter(x=>x.id!==+rm.dataset.rm);if(EDIT&&EDIT.id===+rm.dataset.rm)endEdit();saveCart()}});
+const dlCart=Delivery($("dl-cart"),()=>renderCart());
+const cartD=()=>dlCart.state();
+function cartCompose(){const name=$('name').value.trim(),notes=$('cart-notes').value.trim(),D=cartD();
+  const lines=["Bonjour Inspired Cake !",CART.length>1?"Je souhaiterais commander :":"Je souhaiterais commander :"];
+  CART.forEach((it,k)=>{lines.push(`${CART.length>1?`${k+1}. `:"• "}${it.line}, pour le ${dateTxt(it.date)}.`);(it.extra||[]).forEach(x=>lines.push(`   ${x}`));if(it.notes)lines.push(`   Détails : ${it.notes}`)});
+  lines.push(D.line);if(notes)lines.push(`Précision : ${notes}`);
+  const known=CART.filter(i=>i.price!=null).reduce((a,i)=>a+i.price,0),unk=CART.some(i=>i.price==null);
+  lines.push(`Estimation du site : ${euro(known)}${unk?" + création sur devis":""}${D.mode==="livraison"?" + livraison sur devis":""}.`);
+  const em=$('m-email').value.trim();if(EMAIL_RE.test(em))lines.push(`E-mail (carte de fidélité) : ${em}`);
+  lines.push(name?`Merci ! ${name}`:"Merci !");
+  const dates=[...new Set(CART.map(i=>i.date))].sort();
+  return{txt:lines.join("\n"),name,notes,D,email:EMAIL_RE.test(em)?em:"",total:unk?null:known,known,
+    label:CART.map(i=>i.label).join(" + "),date:dates[0]||"",dateLabel:dates.map(dateTxt).join(" et "),kind:CART.some(i=>i.kind==="noel")?(CART.some(i=>i.kind==="main")?"Commande + Noël":"Noël"):"Commande",
+    photo:(CART.find(i=>i.photo)||{}).photo||"",prods:[...new Set(CART.map(i=>i.prod))].join("+")}}
+function cartUpdate(){const c=cartCompose();$('msg').textContent=c.txt;$('send-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;$('cart-err').hidden=true}
+['name','cart-notes','m-email'].forEach(id=>$(id).addEventListener('input',cartUpdate));
+$('cart-form').addEventListener('submit',e=>e.preventDefault());
+const cartRecord=(c,email,channel)=>sendRecord({product:c.prods,label:c.label,date:c.date,name:c.name,email,channel,mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total!=null?c.total:(c.known||null),notes:c.notes,photo:c.photo,message:c.txt,site:""});
+let lastSent="";
+$('send-wa').addEventListener('click',e=>{const c=cartCompose(),err=$('cart-err');const stop=(t,el)=>{e.preventDefault();err.textContent=t;err.hidden=false;if(el)el.focus()};
+  if(!CART.length)return stop("Votre panier est vide.");
+  if(c.name.length<2)return stop("Indiquez votre prénom.",$('name'));
+  $('send-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;
+  if(c.txt!==lastSent){lastSent=c.txt;cartRecord(c,c.email,"whatsapp")}});
+$('send-ig').addEventListener('click',()=>copyForIg(cartCompose().txt,$('msg'),$('cart-done')));
+wireSiteSend("m",cartCompose,
+  c=>!CART.length?["Votre panier est vide."]:c.name.length<2?["Indiquez votre prénom.",$('name')]:null,
+  $('cart-err'),$('cart-done'),
+  (c,email)=>{cartRecord(c,email,"site");setTimeout(()=>{CART=[];saveCart();scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})},50)});
+renderCart();
 
 /* ── Visites : compteur simple, sans cookie ── */
 (()=>{if(location.hash==="#gestion"||ls.get('ic-admin'))return;let first=true;
@@ -2025,7 +2115,7 @@ $('sub-list').addEventListener('click',async e=>{const b=e.target.closest('butto
   window.rvRestart=()=>{upd();schedule()};upd();schedule()})();
 
 /* Visites (gestion) */
-const VNAMES={accueil:"Accueil",noel:"Douceurs de Noël",realisations:"Réalisations",carte:"La carte",livraison:"Livraison",histoire:"Mon histoire",fidelite:"Carte de fidélité",faq:"Questions fréquentes",commander:"Commander"};
+const VNAMES={accueil:"Accueil",noel:"Douceurs de Noël",realisations:"Réalisations",carte:"La carte",livraison:"Livraison",histoire:"Mon histoire",fidelite:"Carte de fidélité",faq:"Questions fréquentes",commander:"Commander",panier:"Mon panier"};
 const VS={days:[],period:"jour",sel:null};
 const dlong=d=>d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const dshort=d=>d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
