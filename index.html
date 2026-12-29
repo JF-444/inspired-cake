@@ -1141,6 +1141,7 @@ footer.site small{display:block;margin-top:6px}
         </div>
         <span class="fs-title">Remise</span>
         <div class="xday"><svg viewBox="0 0 24 24" fill="none" stroke="#e6c587" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><text x="12" y="18.5" text-anchor="middle" font-size="7" fill="#e6c587" stroke="none" font-family="Georgia,serif">24</text></svg><span><b>Jeudi 24 décembre</b><small>Même date pour toutes les commandes de Noël</small></span></div>
+        <label id="x-date-wrap" hidden>Date de remise <select id="x-date"></select></label>
         <label>Vos envies <span class="lbl-note">(facultatif)</span><textarea id="x-notes" maxlength="800" placeholder="Un message à écrire, une allergie…"></textarea></label>
         <div class="estimate"><div><small>Prix de l'article</small><br><small id="x-est-note">Remise le 24 décembre</small></div><b id="x-est-val">20 €</b></div>
         <p class="err" id="x-err" role="alert" hidden></p>
@@ -1871,8 +1872,33 @@ const X_LOTS=[6,12,18,24,30];
 const X_NAME={buche:"Bûche roulée",cup:"Cupcakes de Noël"};
 let xprod="buche",xSel=[];
 const todayStr=ymd(today);
-if(todayStr>NOEL.day)document.querySelectorAll('.xmas-only').forEach(el=>el.hidden=true);
-const xIsClosed=()=>Date.now()>NOEL.end;let xClosed=xIsClosed();$('x-closed').hidden=!xClosed;
+/* Fin d'année : après le 24, bûches seules, remise au choix jusqu'au 31 (commande la veille au plus tard) */
+const NY_LAST="2026-12-31",xPhase2=todayStr>NOEL.day;
+if(todayStr>NY_LAST||(xPhase2&&todayStr>=NY_LAST))document.querySelectorAll('.xmas-only').forEach(el=>el.hidden=true);
+function xDates(){const out=[],d=new Date(Date.now());d.setHours(12,0,0,0);for(let i=1;i<10;i++){d.setDate(d.getDate()+1);const k=ymd(d);if(k>NY_LAST)break;if(k>NOEL.day)out.push(k)}return out}
+const xDay=()=>xPhase2?($('x-date').value||NY_LAST):NOEL.day;
+if(xPhase2){
+  const H=(sel,html,all)=>(all?document.querySelectorAll(sel):[document.querySelector(sel)]).forEach(el=>{if(el)el.innerHTML=html});
+  $('x-date').innerHTML=xDates().map(k=>`<option value="${k}">${frDate(k).replace(/^./,c=>c.toUpperCase())}</option>`).join('');
+  $('x-date-wrap').hidden=false;document.querySelector('#xform .xday').hidden=true;$('x-seg').hidden=true;
+  document.querySelectorAll('.xprod .xcard')[1].hidden=true;document.querySelector('.xflav-box').hidden=true;
+  H('.xhead .eyebrow','Inspired Cake · Fêtes de fin d\'année');
+  H('.xhead h2','Les bûches <em>de fin d\'année</em>');
+  H('.xhead p','Nos trois bûches roulées restent disponibles pour finir l\'année en douceur.');
+  H('.xinfo','<span>Commande <b>la veille</b> au plus tard</span><span>Remise jusqu\'au <b>jeudi 31 décembre</b></span>');
+  H('#xform .eyebrow','Bûches de fin d\'année');H('#xform h2','Réserver <em>ma bûche</em>');
+  H('#x-closed','Les commandes de bûches sont closes. Merci à toutes et à tous, et belle année !');
+  H('#xform > .hint','Bûches disponibles jusqu\'au jeudi 31 décembre (commande la veille au plus tard). Vous pouvez aussi ajouter un gâteau classique dans le même panier.');
+  H('.drawer a[href="#noel"].xmas-only','<b>Bûches de fin d\'année <span class="pill xmas">Fêtes</span></b><small>Jusqu\'au 31 décembre</small>');
+  H('.soon-line.xmas-only','<span class="pill xmas">Fêtes</span>Bûches jusqu\'au 31 décembre');
+  document.querySelectorAll('.xmas-cta small').forEach(el=>el.textContent='Bûches roulées · jusqu\'au 31 décembre');
+  document.querySelectorAll('.xmas-cta b').forEach(el=>el.textContent='Bûches de fin d\'année');
+  H('.ann.xmas-only div','<span><span class="pill xmas">Fêtes</span></span><h3>Les bûches de fin d\'année</h3><p>Trois bûches roulées, à commander jusqu\'au 31 décembre.</p><span class="go">Commander →</span>');
+  H('#avent > div','<span><span class="pill xmas">Fin d\'année</span></span><h3>Les bûches <em>de fin d\'année</em></h3><p>Trois bûches roulées (L\'Évasion, La Délicate, La Signature), à commander la veille au plus tard pour une remise jusqu\'au 31 décembre.</p><a class="btn btn-main" href="#noel">Voir les bûches</a>');
+  document.querySelectorAll('.cart-more a.xmas-only').forEach(a=>a.textContent=a.textContent.startsWith('+')?'+ Ajouter une bûche':'Bûches de fin d\'année');
+  document.querySelectorAll('.faq details').forEach(d=>{const sm=d.querySelector('summary');if(sm&&/réserver pour Noël/.test(sm.textContent)){sm.innerHTML='Jusqu\'à quand commander une bûche&nbsp;?';d.querySelector('div').innerHTML='<p>Les <a href="#noel">bûches de fin d\'année</a> se commandent jusqu\'au mercredi 30 décembre, pour une remise au plus tard le jeudi 31 décembre. Choisissez simplement votre date de remise.</p>'}});
+}
+const xIsClosed=()=>xPhase2?!xDates().length:Date.now()>NOEL.end;let xClosed=xIsClosed();$('x-closed').hidden=!xClosed;
 $('x-flav').innerHTML=X_FLAV.map((f,i)=>`<option value="${i}">${f[0]} · ${f[1]}</option>`).join('');
 $('x-lot').innerHTML=X_LOTS.map((n,i)=>`<option value="${i}">Lot de ${n} · ${n*3} €</option>`).join('');
 const xMax=()=>Math.min(X_LOTS[+$('x-lot').value]/6*2,X_CUP_FLAV.length);
@@ -1888,11 +1914,11 @@ function noelItem(){const notes=$('x-notes').value.trim();let price,label,line;
     line=`Cupcakes de Noël : lot de ${n} (${max} parfums), parfums : ${fl}${xSel.length&&xSel.length<max?` (+ ${max-xSel.length} à préciser)`:''}`;label=`Noël · Cupcakes lot de ${n} · ${fl}`}
   else{const sz=X_SIZES[xprod][+$('x-size').value],f=X_FLAV[+$('x-flav').value];price=sz[1];
     line=`Une bûche ${f[0]} (${f[1]}), ${sz[0]}`;label=`Noël · Bûche ${f[0]} ${sz[0]}`}
-  return{kind:"noel",prod:"noel-"+xprod,label,line,extra:[],price,date:NOEL.day,notes,photo:"",
-    snap:{xprod,xSize:$('x-size').value,xFlav:$('x-flav').value,xLot:$('x-lot').value,xSel:[...xSel],notes}}}
-function xUpdate(){const it=noelItem();$('x-est-val').textContent=euro(it.price);$('x-err').hidden=true;$('x-add').classList.toggle('busy',xClosed)}
+  return{kind:"noel",prod:"noel-"+xprod,label,line,extra:[],price,date:xDay(),notes,photo:"",
+    snap:{xDate:$('x-date').value,xprod,xSize:$('x-size').value,xFlav:$('x-flav').value,xLot:$('x-lot').value,xSel:[...xSel],notes}}}
+function xUpdate(){const it=noelItem();$('x-est-val').textContent=euro(it.price);if(xPhase2)$('x-est-note').textContent='Remise le '+frDate(it.date);$('x-err').hidden=true;$('x-add').classList.toggle('busy',xClosed)}
 $('x-seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setX(b.dataset.x)});
-['x-size','x-flav','x-lot','x-notes'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='x-lot')xRenderCup();xUpdate()}));
+['x-size','x-flav','x-lot','x-notes','x-date'].forEach(id=>$(id).addEventListener('input',()=>{if(id==='x-lot')xRenderCup();xUpdate()}));
 $('x-cup-flavs').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;const f=b.dataset.f;xSel=xSel.includes(f)?xSel.filter(x=>x!==f):[...xSel,f];xRenderCup();xUpdate()});
 document.querySelectorAll('.xcard [data-x]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setX(a.dataset.x);$('x-form-bloc').scrollIntoView({behavior:reduceMotion?'auto':'smooth'})}));
 $('xform').addEventListener('submit',e=>e.preventDefault());
@@ -1908,7 +1934,7 @@ xRenderCup();setX("buche");
 /* ── Panier : plusieurs douceurs, une seule demande ── */
 const CART_KEY="ic-cart";let CART=[],EDIT=null;
 try{CART=JSON.parse(localStorage.getItem(CART_KEY)||"[]");if(!Array.isArray(CART))CART=[]}catch(e){CART=[]}
-CART=CART.filter(it=>it.kind!=="noel"||!xClosed);
+CART=CART.filter(it=>it.kind!=="noel"||(!xClosed&&it.date>todayStr));
 const ICO={main:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M5 20v-6h14v6M7 14v-3h10v3M12 11V7"/><path d="M12 7c-1-1.2-1-2.6 0-4 1 1.4 1 2.8 0 4z"/></svg>',
   cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12l-1.6 8.2a1 1 0 0 1-1 .8H8.6a1 1 0 0 1-1-.8z"/><path d="M6 12a6 6 0 0 1 12 0"/><path d="M12 6V4"/><circle cx="12" cy="3.4" r=".9" fill="currentColor"/></svg>',
   noel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 8h-3l4 6H5l4-6H6z"/><path d="M12 17v4"/></svg>'};
@@ -1920,7 +1946,7 @@ function addToCart(it){
 function addedMsg(el){el.innerHTML=`Ajouté au panier ✓ · <a href="#panier">Voir mon panier (${CART.length})</a> ou continuez à ajouter des douceurs.`;el.hidden=false}
 function endEdit(){EDIT=null;$('m-add').lastChild.textContent="Ajouter au panier";$('x-add').lastChild.textContent="Ajouter au panier";$('m-cancel').hidden=true;$('x-cancel').hidden=true}
 function editItem(id){const it=CART.find(x=>x.id===id);if(!it)return;EDIT={id,kind:it.kind};const s=it.snap||{};
-  if(it.kind==="noel"){location.hash="#noel";setX(s.xprod||"buche");if(s.xSize!=null)$('x-size').value=s.xSize;if(s.xFlav!=null)$('x-flav').value=s.xFlav;if(s.xLot!=null)$('x-lot').value=s.xLot;xSel=s.xSel||[];xRenderCup();$('x-notes').value=s.notes||"";xUpdate();
+  if(it.kind==="noel"){location.hash="#noel";setX(s.xprod||"buche");if(s.xSize!=null)$('x-size').value=s.xSize;if(s.xFlav!=null)$('x-flav').value=s.xFlav;if(s.xLot!=null)$('x-lot').value=s.xLot;if(s.xDate&&[...$('x-date').options].some(o=>o.value===s.xDate))$('x-date').value=s.xDate;xSel=s.xSel||[];xRenderCup();$('x-notes').value=s.notes||"";xUpdate();
     $('x-add').lastChild.textContent="Mettre à jour l'article";$('x-cancel').hidden=false;$('x-done').hidden=true;setTimeout(()=>$('x-form-bloc').scrollIntoView({behavior:reduceMotion?'auto':'smooth'}),120)}
   else{location.hash="#commander";setProduct(s.prod||"layer");
     if(s.lSize!=null)$('l-size').value=s.lSize;if(s.lFlav!=null)$('l-flav').value=s.lFlav;$('l-other').value=s.lOther||"";$('l-other-wrap').hidden=$('l-flav').value!==OTHER;if(s.lModel!=null)$('l-model').value=s.lModel;
