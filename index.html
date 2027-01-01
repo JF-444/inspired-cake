@@ -1183,7 +1183,7 @@ footer.site small{display:block;margin-top:6px}
         <details open><summary>Comment passer commande&nbsp;?</summary><div><p>Sur la page <a href="#commander">Commander</a>, composez votre gâteau (saveur, taille, date) et ajoutez-le au panier. Vous pouvez ajouter plusieurs douceurs, y compris celles de Noël. Dans <a href="#panier">votre panier</a>, vérifiez ou modifiez vos articles, choisissez le retrait ou la livraison, puis envoyez une seule demande par le site, WhatsApp ou Instagram.</p></div></details>
         <details><summary>Combien de temps à l'avance faut-il commander&nbsp;?</summary><div><p>Au plus tard 2 jours avant votre événement. Pour une grande occasion, n'hésitez pas à réserver plus tôt.</p></div></details>
         <details><summary>Ma commande est-elle confirmée dès l'envoi du message&nbsp;?</summary><div><p>Pas encore : votre message est une demande. Inspired Cake vous répond pour valider les détails et la date, et vous envoie la confirmation avec les informations de paiement.</p></div></details>
-        <details><summary>Faut-il verser un acompte&nbsp;? Comment payer&nbsp;?</summary><div><p>Oui, un acompte de 40 % est demandé pour valider la commande. Le paiement se fait par PayPal ou par virement bancaire : les coordonnées vous sont envoyées avec la confirmation. Les espèces peuvent être acceptées, à condition de le signaler en amont.</p></div></details>
+        <details><summary>Faut-il verser un acompte&nbsp;? Comment payer&nbsp;?</summary><div><p>Oui, un acompte de 40 % est demandé pour valider la commande. Le paiement se fait uniquement par virement bancaire : les coordonnées vous sont envoyées avec la confirmation.</p></div></details>
         <details><summary>Comment conserver mon gâteau, et combien de temps&nbsp;?</summary><div><p>Pour une fraîcheur maximale, dégustez les gâteaux fruités dans les 24 à 48 heures. Les autres se conservent jusqu'à 72 heures.</p></div></details>
         <details><summary>Où récupérer ma commande&nbsp;?</summary><div><p>Le retrait se fait à domicile, à Chanteloup-les-Vignes (78570). L'adresse exacte vous est communiquée une fois la commande validée.</p></div></details>
         <details><summary>Livrez-vous&nbsp;? Combien ça coûte&nbsp;?</summary><div><p>Oui, la livraison est possible en Île-de-France uniquement, sur devis. Indiquez votre adresse dans le formulaire de commande : le tarif vous est communiqué avec la confirmation. Le retrait à Chanteloup-les-Vignes reste gratuit. <a href="#livraison">En savoir plus</a>.</p></div></details>
@@ -1302,14 +1302,18 @@ footer.site small{display:block;margin-top:6px}
         <form class="builder" id="cart-form" novalidate>
           <span class="fs-title" style="margin-top:0">Vos coordonnées</span>
           <label>Prénom <input type="text" id="name" autocomplete="given-name" placeholder="Votre prénom" maxlength="40"></label>
+          <div class="two">
+            <label>Téléphone <input type="tel" id="m-phone" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></label>
+            <label>E-mail <input type="email" id="m-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></label>
+          </div>
+          <p class="hint" style="margin-top:-6px">Indiquez <b>au moins un téléphone ou un e-mail</b> pour qu'Inspired Cake puisse vous répondre. L'e-mail sert aussi à tamponner votre <a href="#fidelite">carte de fidélité</a>.</p>
           <div class="dl" id="dl-cart"></div>
           <label>Une précision pour toute la commande&nbsp;? <span class="lbl-note">(facultatif)</span><textarea id="cart-notes" maxlength="600" placeholder="Horaire de retrait souhaité, question…"></textarea></label>
           <div><p class="hint" style="margin-bottom:6px">Votre message :</p><div class="msg" id="msg"></div></div>
           <p class="err" id="cart-err" role="alert" hidden></p>
           <div class="site-send">
-            <label>Votre e-mail <span class="lbl-note">(réponse et carte de fidélité)</span><input type="email" id="m-email" maxlength="120" autocomplete="email" inputmode="email" placeholder="vous@exemple.fr"></label>
             <button class="btn btn-main" type="button" id="m-site">Envoyer ma demande</button>
-            <p class="hint">Votre demande arrive directement chez Inspired Cake. Votre adresse sert à vous répondre et à tamponner votre <a href="#fidelite">carte de fidélité</a>.</p>
+            <p class="hint">Votre demande arrive directement chez Inspired Cake, qui vous répond par téléphone ou par e-mail.</p>
           </div>
           <p class="or-line"><span>ou</span></p>
           <a class="btn btn-wa" id="send-wa" href="https://wa.me/33746066681" target="_blank" rel="noopener"><span class="ic wa" aria-hidden="true"></span>Envoyer sur WhatsApp</a>
@@ -1385,7 +1389,6 @@ footer.site small{display:block;margin-top:6px}
           <form class="box" id="set-form" novalidate style="max-width:640px">
             <div class="box-h"><h3>Coordonnées de paiement</h3></div>
             <p class="hint">Ces informations restent privées : elles ne s'affichent jamais sur le site. Elles sont ajoutées au message de confirmation que vous envoyez au client.</p>
-            <label>Lien ou adresse PayPal <input type="text" id="s-paypal" maxlength="160" placeholder="ex. paypal.me/votrenom"></label>
             <label>IBAN <input type="text" id="s-iban" maxlength="42" autocomplete="off" spellcheck="false"></label>
             <label>BIC <span class="lbl-note">(facultatif)</span><input type="text" id="s-bic" maxlength="15" autocomplete="off" spellcheck="false"></label>
             <label>Adresse exacte de retrait <span class="lbl-note">(envoyée seulement dans les confirmations)</span><input type="text" id="s-addr" maxlength="160"></label>
@@ -1456,7 +1459,7 @@ footer.site small{display:block;margin-top:6px}
 <!-- Formulaire lu par Netlify pour envoyer les demandes par e-mail (jamais affiché) -->
 <form name="commande" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input type="hidden" name="form-name" value="commande">
-  <input name="bot-field"><input name="prenom"><input type="email" name="email"><input name="type"><input name="produit"><input name="date"><input name="remise"><input name="estimation"><input name="photo"><textarea name="message"></textarea>
+  <input name="bot-field"><input name="prenom"><input type="email" name="email"><input name="telephone"><input name="type"><input name="produit"><input name="date"><input name="remise"><input name="estimation"><input name="photo"><textarea name="message"></textarea>
 </form>
 
 <!-- Visionneuse -->
@@ -1770,16 +1773,17 @@ async function sendByMail(fields){
   const body=new URLSearchParams({"form-name":"commande","bot-field":"",...fields}).toString();
   const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body});
   if(!r.ok)throw new Error("send")}
+const phoneOk=v=>{const d=String(v||"").replace(/\D/g,"");return d.length>=9&&d.length<=15&&/^[+\d\s.()-]+$/.test(String(v).trim())};
 function wireSiteSend(pref,getC,check,errEl,doneEl,record){
-  const btn=$(pref+"-site"),em=$(pref+"-email");let lastMail="";
+  const btn=$(pref+"-site");let lastMail="";
   btn.addEventListener('click',async()=>{const c=getC();const fail=(t,el)=>{errEl.textContent=t;errEl.hidden=false;doneEl.hidden=true;if(el)el.focus()};
     const pb=check(c);if(pb)return fail(pb[0],pb[1]);
-    const email=em.value.trim();if(!EMAIL_RE.test(email))return fail("Indiquez une adresse e-mail valide pour recevoir la réponse.",em);
-    if(c.txt+email===lastMail){doneEl.textContent="Votre demande est déjà envoyée. Vous recevrez une réponse par e-mail.";doneEl.className="done ok";doneEl.hidden=false;return}
+    const email=c.email;
+    if(c.txt===lastMail){doneEl.textContent="Votre demande est déjà envoyée. Inspired Cake vous répondra très vite.";doneEl.className="done ok";doneEl.hidden=false;return}
     btn.disabled=true;btn.textContent="Envoi…";errEl.hidden=true;
-    try{await sendByMail({prenom:c.name,email,type:c.kind,produit:c.label,date:c.dateLabel,remise:c.D.mode==="livraison"?`Livraison · ${c.D.zoneLabel}${c.D.address?` · ${c.D.address}`:''}`:"Retrait à domicile",estimation:c.total!=null?euro(c.total):"sur devis",photo:c.photo||"",message:c.txt});
-      lastMail=c.txt+email;record(c,email);
-      doneEl.textContent=`Merci ${c.name} ! Votre demande est envoyée. Vous recevrez une réponse à ${email}.`;doneEl.className="done ok";doneEl.hidden=false}
+    try{await sendByMail({prenom:c.name,email,telephone:c.phone,type:c.kind,produit:c.label,date:c.dateLabel,remise:c.D.mode==="livraison"?`Livraison · ${c.D.zoneLabel}${c.D.address?` · ${c.D.address}`:''}`:"Retrait à domicile",estimation:c.total!=null?euro(c.total):"sur devis",photo:c.photo||"",message:c.txt});
+      lastMail=c.txt;record(c,email);
+      doneEl.textContent=`Merci ${c.name} ! Votre demande est envoyée. Vous recevrez une réponse ${email?`à ${email}`:`au ${c.phone}`}.`;doneEl.className="done ok";doneEl.hidden=false}
     catch(e){fail("L'envoi n'a pas fonctionné. Réessayez, ou envoyez votre demande sur WhatsApp ou Instagram.")}
     finally{btn.disabled=false;btn.textContent="Envoyer ma demande"}})}
 function sendRecord(payload){try{fetch('/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{})}catch(x){}}
@@ -1976,26 +1980,35 @@ function cartCompose(){const name=$('name').value.trim(),notes=$('cart-notes').v
   lines.push(D.line);if(notes)lines.push(`Précision : ${notes}`);
   const known=CART.filter(i=>i.price!=null).reduce((a,i)=>a+i.price,0),unk=CART.some(i=>i.price==null);
   lines.push(`Estimation du site : ${euro(known)}${unk?" + création sur devis":""}${D.mode==="livraison"?" + livraison sur devis":""}.`);
-  const em=$('m-email').value.trim();if(EMAIL_RE.test(em))lines.push(`E-mail (carte de fidélité) : ${em}`);
+  const em=$('m-email').value.trim(),ph=$('m-phone').value.trim();if(phoneOk(ph))lines.push(`Téléphone : ${ph}`);if(EMAIL_RE.test(em))lines.push(`E-mail : ${em}`);
   lines.push(name?`Merci ! ${name}`:"Merci !");
   const dates=[...new Set(CART.map(i=>i.date))].sort();
-  return{txt:lines.join("\n"),name,notes,D,email:EMAIL_RE.test(em)?em:"",total:unk?null:known,known,
+  return{txt:lines.join("\n"),name,notes,D,email:EMAIL_RE.test(em)?em:"",phone:phoneOk(ph)?ph:"",rawEmail:em,rawPhone:ph,total:unk?null:known,known,
     label:CART.map(i=>i.label).join(" + "),date:dates[0]||"",dateLabel:dates.map(dateTxt).join(" et "),kind:CART.some(i=>i.kind==="noel")?(CART.some(i=>i.kind==="main")?"Commande + Noël":"Noël"):"Commande",
     photo:(CART.find(i=>i.photo)||{}).photo||"",prods:[...new Set(CART.map(i=>i.prod))].join("+")}}
 function cartUpdate(){const c=cartCompose();$('msg').textContent=c.txt;$('send-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;$('cart-err').hidden=true}
-['name','cart-notes','m-email'].forEach(id=>$(id).addEventListener('input',cartUpdate));
+['name','cart-notes','m-email','m-phone'].forEach(id=>$(id).addEventListener('input',cartUpdate));
 $('cart-form').addEventListener('submit',e=>e.preventDefault());
-const cartRecord=(c,email,channel)=>sendRecord({product:c.prods,label:c.label,date:c.date,name:c.name,email,channel,mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total!=null?c.total:(c.known||null),notes:c.notes,photo:c.photo,message:c.txt,site:""});
+/* Vérification commune aux 3 envois (site, WhatsApp, Instagram) */
+function cartCheck(c){
+  if(!CART.length)return["Votre panier est vide."];
+  if(xIsClosed()&&CART.some(i=>i.kind==="noel"))return["Les réservations de Noël sont closes : retirez les douceurs de Noël de votre panier."];
+  if(c.name.length<2)return["Indiquez votre prénom.",$('name')];
+  if(c.rawPhone&&!c.phone)return["Ce numéro de téléphone ne semble pas valide.",$('m-phone')];
+  if(c.rawEmail&&!c.email)return["Cette adresse e-mail ne semble pas valide.",$('m-email')];
+  if(!c.phone&&!c.email)return["Indiquez votre numéro de téléphone ou votre e-mail, pour qu'Inspired Cake puisse vous répondre.",$('m-phone')];
+  return null}
+const cartRecord=(c,email,channel)=>sendRecord({product:c.prods,label:c.label,date:c.date,name:c.name,email,phone:c.phone,channel,mode:c.D.mode,zone:c.D.zoneLabel,address:c.D.address,price:c.total!=null?c.total:(c.known||null),notes:c.notes,photo:c.photo,message:c.txt,site:""});
 let lastSent="";
 $('send-wa').addEventListener('click',e=>{const c=cartCompose(),err=$('cart-err');const stop=(t,el)=>{e.preventDefault();err.textContent=t;err.hidden=false;if(el)el.focus()};
-  if(!CART.length)return stop("Votre panier est vide.");
-  if(xIsClosed()&&CART.some(i=>i.kind==="noel"))return stop("Les réservations de Noël sont closes : retirez les douceurs de Noël de votre panier.");
-  if(c.name.length<2)return stop("Indiquez votre prénom.",$('name'));
+  const pb=cartCheck(c);if(pb)return stop(pb[0],pb[1]);
   $('send-wa').href=`https://wa.me/${WA}?text=${encodeURIComponent(c.txt)}`;
   if(c.txt!==lastSent){lastSent=c.txt;cartRecord(c,c.email,"whatsapp")}});
-$('send-ig').addEventListener('click',()=>copyForIg(cartCompose().txt,$('msg'),$('cart-done')));
+$('send-ig').addEventListener('click',e=>{const c=cartCompose(),err=$('cart-err'),pb=cartCheck(c);
+  if(pb){e.preventDefault();err.textContent=pb[0];err.hidden=false;if(pb[1])pb[1].focus();return}
+  copyForIg(c.txt,$('msg'),$('cart-done'))});
 wireSiteSend("m",cartCompose,
-  c=>!CART.length?["Votre panier est vide."]:(xIsClosed()&&CART.some(i=>i.kind==="noel"))?["Les réservations de Noël sont closes : retirez les douceurs de Noël de votre panier."]:c.name.length<2?["Indiquez votre prénom.",$('name')]:null,
+  cartCheck,
   $('cart-err'),$('cart-done'),
   (c,email)=>{cartRecord(c,email,"site");setTimeout(()=>{CART=[];saveCart();scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})},50)});
 renderCart();
@@ -2199,8 +2212,8 @@ function loyaltyBadge(o){const n=priorValid(o);if(n===null)return '';const pos=n
 /* Réglages de paiement (privés) */
 let SET=null;
 async function loadSettings(){if(SET)return SET;try{const d=await adm('GET','/api/reglages');SET=d.settings||{}}catch(e){SET={}}return SET}
-async function fillSettings(){const v=await loadSettings();$('s-paypal').value=v.paypal||"";$('s-iban').value=v.iban||"";$('s-bic').value=v.bic||"";$('s-addr').value=v.address||"";$('s-dep').value=v.deposit??40}
-$('set-form').addEventListener('submit',async e=>{e.preventDefault();const v={paypal:$('s-paypal').value.trim(),holder:"",iban:$('s-iban').value.replace(/\s+/g,' ').trim().toUpperCase(),bic:$('s-bic').value.trim().toUpperCase(),address:$('s-addr').value.trim(),deposit:Math.min(100,Math.max(0,+$('s-dep').value||0))};
+async function fillSettings(){const v=await loadSettings();$('s-iban').value=v.iban||"";$('s-bic').value=v.bic||"";$('s-addr').value=v.address||"";$('s-dep').value=v.deposit??40}
+$('set-form').addEventListener('submit',async e=>{e.preventDefault();const v={paypal:"",holder:"",iban:$('s-iban').value.replace(/\s+/g,' ').trim().toUpperCase(),bic:$('s-bic').value.trim().toUpperCase(),address:$('s-addr').value.trim(),deposit:Math.min(100,Math.max(0,+$('s-dep').value||0))};
   try{const d=await adm('PUT','/api/reglages',v);SET=d.settings;admMsg("Coordonnées enregistrées.")}catch(x){admMsg(x.message)}});
 /* Message de confirmation */
 let cfOrder=null,cfMode="confirm",cfKind="acompte";
@@ -2217,11 +2230,9 @@ function cfText(){if(cfMode==="paid")return paidText();const o=cfOrder,v=SET||{}
   else L.push(v.address?`• Retrait à l'adresse : ${v.address}`:"• Retrait à domicile à Chanteloup-les-Vignes");
   if(final!=null)L.push(`• Prix : ${money(final)}${disc?" (remise fidélité -15 % incluse)":""}`);
   L.push("");
-  if(acompte!=null&&dep>0)L.push(`Pour valider définitivement la commande, merci de régler l'acompte de ${dep} %, soit ${money(acompte)} :`);else L.push("Moyens de paiement :");
-  if(v.paypal)L.push(`• PayPal : ${v.paypal}`);
+  if(acompte!=null&&dep>0)L.push(`Pour valider définitivement la commande, merci de régler l'acompte de ${dep} %, soit ${money(acompte)} :`);else L.push("Paiement par virement :");
   if(v.iban)L.push(`• Virement à Inspired Cake : IBAN ${v.iban}${v.bic?` · BIC ${v.bic}`:''}`);
   if(final!=null&&acompte!=null&&dep>0&&dep<100){L.push(`Le solde (${money(final-acompte)}) est à régler au plus tard le ${veille(o.date)}.`);L.push(`Vous pouvez aussi régler la totalité (${money(final)}) dès maintenant si vous le préférez.`)}
-  L.push("Le paiement en espèces est possible si vous me le signalez à l'avance.");
   if(after!==null){L.push("");L.push(disc||after>FID_N?"Votre carte de fidélité repart à zéro : merci pour votre fidélité !":after>=FID_N?`Carte de fidélité : ${FID_N}/${FID_N} tampons. Votre prochaine commande bénéficiera de -15 % !`:`Carte de fidélité : ${after}/${FID_N} tampons.`)}
   L.push("","Merci pour votre confiance !","Inspired Cake · 07 46 06 66 81");
   return{txt:L.join("\n"),final}}
@@ -2233,14 +2244,14 @@ function paidText(){const o=cfOrder,v=SET||{},dep=v.deposit??40,price=o.price!=n
   else L.push(`J'ai bien reçu votre acompte${acompte!=null?` de ${money(acompte)}`:''}, merci ! Votre commande est définitivement validée :`);
   L.push(`• ${o.product||"Votre commande"}`,`• Le ${longDate(o.date).toLowerCase()}${o.time?` à ${o.time}`:''}`);
   if(o.mode==="livraison")L.push(`• Livraison${o.address?` : ${o.address}`:''}`);else L.push(v.address?`• Retrait à l'adresse : ${v.address}`:"• Retrait à domicile à Chanteloup-les-Vignes");
-  if(!full){L.push("");L.push(`Le solde${solde!=null?` (${money(solde)})`:''} est à régler au plus tard le ${veille(o.date)}, par PayPal ou virement comme pour l'acompte.`)}
+  if(!full){L.push("");L.push(`Le solde${solde!=null?` (${money(solde)})`:''} est à régler au plus tard le ${veille(o.date)}, par virement, comme pour l'acompte.`)}
   L.push("","À très vite !","Inspired Cake · 07 46 06 66 81");
   return{txt:L.join("\n"),final:price}}
 function cfRefresh(){const {txt}=cfText();$('cf-msg').value=txt;cfLinks()}
 function cfLinks(){const txt=$('cf-msg').value,em=mailOf(cfOrder);
   $('cf-mail').href=em?`mailto:${em}?subject=${encodeURIComponent(cfMode==="paid"?"Paiement reçu : votre commande Inspired Cake est validée":"Confirmation de votre commande Inspired Cake")}&body=${encodeURIComponent(txt)}`:'#';
   $('cf-mail').classList.toggle('busy',!em);const wn=waNum($('cf-phone').value);$('cf-wa').href=`https://wa.me/${wn}?text=${encodeURIComponent(txt)}`;
-  const v=SET||{};$('cf-hint').textContent=(!v.paypal&&!v.iban?"Ajoutez vos coordonnées PayPal et RIB dans l'onglet Paiement. ":"")+(em?`Envoi par e-mail à ${em}. `:"Pas d'e-mail pour ce client : envoyez le message sur WhatsApp ou copiez-le. ")+(wn?"":"Indiquez son numéro pour que WhatsApp ouvre directement sa conversation.")}
+  const v=SET||{};$('cf-hint').textContent=(!v.iban?"Ajoutez votre IBAN dans l'onglet Paiement. ":"")+(em?`Envoi par e-mail à ${em}. `:"Pas d'e-mail pour ce client : envoyez le message sur WhatsApp ou copiez-le. ")+(wn?"":"Indiquez son numéro pour que WhatsApp ouvre directement sa conversation.")}
 async function openConfirm(o,mode="confirm"){cfOrder=o;cfMode=mode;await loadSettings();$('cf-conf-row').hidden=mode==="paid";$('cf-paid-row').hidden=mode!=="paid";$('cf-phone').value=phoneOf(o);if(mode==="paid"){cfKind=o.paidFull?"total":"acompte";setKind()}$('cf-title').textContent=`${mode==="paid"?"Paiement reçu":"Confirmer"} · ${o.name}`;$('cf-price').value=o.price??"";
   const n=priorValid(o);$('cf-disc').checked=o.discount!=null?!!o.discount:(n!==null&&n%(FID_N+1)===FID_N);$('cf-done').hidden=true;cfRefresh();$('cf').hidden=false;document.body.classList.add('lock')}
 function closeConfirm(){$('cf').hidden=true;document.body.classList.remove('lock')}

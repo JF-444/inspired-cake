@@ -27,6 +27,9 @@ export default async (req, context) => {
     const date = line(b.date, 10), name = line(b.name, 60);
     if (!isDate(date)) return json({ error: "Date invalide." }, 400);
     if (name.length < 2) return json({ error: "Prénom manquant." }, 400);
+    const email = mail(b.email), rawPhone = line(b.phone, 20), digits = rawPhone.replace(/\D/g, "");
+    const phone = digits.length >= 9 && digits.length <= 15 && /^[+\d\s.()-]+$/.test(rawPhone) ? rawPhone : "";
+    if (!email && !phone) return json({ error: "Téléphone ou e-mail manquant." }, 400);
 
     const ip = (context.ip || "inconnu").replace(/[^a-zA-Z0-9]/g, "_");
     const last = await store.get("rl/" + ip, { type: "json" });
@@ -35,7 +38,8 @@ export default async (req, context) => {
 
     const mode = b.mode === "livraison" ? "livraison" : "retrait";
     const order = {
-      id: newId(), date, time: "", name, email: mail(b.email), contact: b.channel === "site" ? "Via le site" : "WhatsApp",
+      id: newId(), date, time: "", name, email, phone,
+      contact: [b.channel === "site" ? "Via le site" : b.channel === "instagram" ? "Instagram" : "WhatsApp", phone].filter(Boolean).join(" · "),
       product: line(b.label, 300) || "Demande",
       details: text(b.message, 4000),
       price: price(b.price), status: "demande", mode,
